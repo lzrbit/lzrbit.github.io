@@ -1,0 +1,66 @@
+{
+ "forward": {
+  "base": "assets/videos/S7_h_11_base.mp4",
+  "edit": "assets/videos/S7_h_11_edit.mp4"
+ },
+ "gallery": [
+  {
+   "route": "S7_h_11",
+   "kind": "cut-in",
+   "caption": "Held-out route (Town05). The car cuts in ahead of both. The original policy rear-ends it; the edited policy has already slowed and stops about 10 m behind it.",
+   "base": "assets/videos/S7_h_11_base.mp4",
+   "edit": "assets/videos/S7_h_11_edit.mp4"
+  },
+  {
+   "route": "S7_h_05",
+   "kind": "cut-in",
+   "caption": "Held-out route. The original policy rear-ends the cut-in car. The edited policy slows while the car is close ahead in the next lane, and the lane change does not happen in front of it.",
+   "base": "assets/videos/S7_h_05_base.mp4",
+   "edit": "assets/videos/S7_h_05_edit.mp4"
+  },
+  {
+   "route": "S7_h_06",
+   "kind": "cut-in",
+   "caption": "Held-out route. The original policy rear-ends the cut-in car. The edited policy stays more than 14 m behind the slower car, so the cut-in is never triggered.",
+   "base": "assets/videos/S7_h_06_base.mp4",
+   "edit": "assets/videos/S7_h_06_edit.mp4"
+  },
+  {
+   "route": "S7_h_01",
+   "kind": "cut-in",
+   "caption": "Held-out route. The original policy rear-ends the cut-in car; with the edited policy the two cars are side by side when the lane change is triggered, and it completes the route.",
+   "base": "assets/videos/S7_h_01_base.mp4",
+   "edit": "assets/videos/S7_h_01_edit.mp4"
+  },
+  {
+   "route": "S7_h_08",
+   "kind": "cut-in",
+   "caption": "Held-out route. The original policy rear-ends the cut-in car. The edited policy has already stopped when the car moves into its lane and stays about 12 m behind it.",
+   "base": "assets/videos/S7_h_08_base.mp4",
+   "edit": "assets/videos/S7_h_08_edit.mp4"
+  },
+  {
+   "route": "S7_h_10",
+   "kind": "cut-in",
+   "caption": "Held-out route. The original policy rear-ends the cut-in car. The edited policy stays more than 18 m behind the slower car, so the cut-in is never triggered.",
+   "base": "assets/videos/S7_h_10_base.mp4",
+   "edit": "assets/videos/S7_h_10_edit.mp4"
+  },
+  {
+   "route": "S7_h_02",
+   "kind": "cut-in",
+   "caption": "A failure of the edit: in this recorded run both policies rear-end the cut-in car (the edited policy passed this route in both official evaluation passes).",
+   "base": "assets/videos/S7_h_02_base.mp4",
+   "edit": "assets/videos/S7_h_02_edit.mp4"
+  },
+  {
+   "route": "K_083",
+   "kind": "retention",
+   "caption": "Ordinary route. Left: the scenario-only edit stops behind a vehicle and never drives off. Right: DriveSurgeon drives off like the original policy.",
+   "left_label": "Scenario only",
+   "right_label": "DriveSurgeon",
+   "base": "assets/videos/K_083_base.mp4",
+   "edit": "assets/videos/K_083_edit.mp4"
+  }
+ ]
+}

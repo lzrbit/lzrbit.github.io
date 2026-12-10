@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing</title>
+<meta name="description" content="An LLM agent repairs a frozen TransFuser v6 driving policy in CARLA by editing 265 of its 69 million weights directly, without backpropagation or expert labels.">
+<meta property="og:title" content="DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing">
+<meta property="og:description" content="An LLM agent edits 265 weights of a frozen driving policy: cut-in success in unseen towns rises from 3/12 to 10/12, with no reproducible regression on 141 ordinary routes.">
+<meta property="og:image" content="assets/img/teaser.png">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>DriveSurgeon</span></a>
+    <ul>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#neuron">The neuron</a></li>
+      <li><a href="#replay">Session</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#gallery">Videos</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="heroNet" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker">Weight-space programming for end-to-end autonomous driving</div>
+    <h1><img class="hlogo" src="assets/img/logo.png" alt=""><span class="grad">DriveSurgeon</span><span class="h1sub">LLM Agents Repair Autonomous Driving Policies by Weight Space Editing</span></h1>
+    <div class="authors">
+      Zirui Li<sup>1</sup>, Zhiqi Mao<sup>1</sup>, Dongming Wu<sup>2</sup>, Qihang Huang<sup>1</sup>, Zhan Chen<sup>1</sup>,
+      Zhidong Wang<sup>1</sup>, Zitong Shan<sup>1</sup>, Ziwei Liu<sup>3,&dagger;</sup>, Chen Lv<sup>1,&dagger;</sup>
+    </div>
+    <div class="affil">
+      <sup>1</sup>School of Mechanical and Aerospace Engineering, Nanyang Technological University &nbsp;
+      <sup>2</sup>MMLab, The Chinese University of Hong Kong &nbsp; <sup>3</sup>MMLab@NTU, Nanyang Technological University
+      &nbsp; <sup>&dagger;</sup>Corresponding authors
+    </div>
+    <div class="btns">
+      <span class="btn soon" title="Available once the paper is public">Paper <i>soon</i></span>
+      <a class="btn" href="https://github.com/lzrbit/DriveSurgeon" target="_blank" rel="noopener">Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/lzrbit/DriveSurgeon" target="_blank" rel="noopener">Data</a>
+      <a class="btn" href="#process">See the process</a>
+      <a class="btn" href="#gallery">Videos</a>
+    </div>
+
+    <div class="heroStage" id="heroStage">
+      <div class="vcard bad">
+        <div class="vtag"><b>Original policy</b><span class="chip red" id="heroChipA">collision</span></div>
+        <video id="heroA" src="assets/videos/S7_h_11_base.mp4" poster="assets/videos/S7_h_11_base.jpg" muted playsinline preload="metadata" aria-label="Original policy on a held-out cut-in route"></video>
+      </div>
+      <div class="surgeon" aria-hidden="true">
+        <svg viewBox="0 0 120 200" id="heroMini"></svg>
+        <div class="surgeonCap"><b>265</b> of 69 M weights edited<br><span>no gradients, no expert labels</span></div>
+      </div>
+      <div class="vcard good">
+        <div class="vtag"><b>Edited policy</b><span class="chip teal" id="heroChipB">stops in time</span></div>
+        <video id="heroB" src="assets/videos/S7_h_11_edit.mp4" poster="assets/videos/S7_h_11_edit.jpg" muted playsinline preload="metadata" aria-label="Edited policy on the same route"></video>
+      </div>
+    </div>
+    <p class="note center">Held-out route in Town05, a town the agent never drove. A car cuts in and brakes. Left of each clip: chase camera; right: bird's-eye view. Both clips play in sync. <button class="linkbtn" id="heroToggle" type="button">Pause</button></p>
+
+    <div class="bignums">
+      <div class="bignum"><div class="v"><span class="from">25.0</span><span class="arrow">&rarr;</span><span class="count teal" data-to="83.3" data-dec="1">83.3</span><small>%</small></div>
+        <div class="l">strict success on cut-in routes in two unseen towns (3/12 to 10/12; 7 routes fixed, none broken)</div></div>
+      <div class="bignum"><div class="v"><span class="count blue" data-to="265">265</span></div>
+        <div class="l">weights edited out of the 69 million of TransFuser v6: one hidden unit of the speed head</div></div>
+      <div class="bignum"><div class="v"><span class="count teal" data-to="0">0</span></div>
+        <div class="l">reproducible regressions on 141 held-out ordinary routes (93.6 % completed in a single pass)</div></div>
+      <div class="bignum"><div class="v"><span class="count blue" data-to="18">18</span><small>/18</small></div>
+        <div class="l">MetaDrive sessions that significantly improve a policy under localization drift</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABSTRACT ================= -->
+<section id="abstract">
+  <div class="wrap narrow">
+    <div class="kicker">Abstract</div>
+    <p class="abstract">A driving policy that fails in a specific situation is usually repaired by fine-tuning on demonstrations, which needs expert actions where it fails and can erode behaviour that worked before. DriveSurgeon is, to our knowledge, the first application of weight-space programming (WSP) to end-to-end autonomous driving: a large language model (LLM) agent repairs a frozen driving policy by editing a few of its weights directly. The agent reads weights and recorded features, writes new values in closed form, tests them in budgeted closed-loop rollouts, and may submit only a candidate that passes retention checks on ordinary driving. It uses no backpropagation and no expert actions in the failing situation. In CARLA, the agent edits 265 of the 69 million parameters of a TransFuser v6 policy, turning a never-active neuron into a detector of a car cutting in and wiring it to the brake. On cut-in-and-brake routes in two towns the agent never drove, strict success rises from 25.0 % to 83.3 % with no route broken, and on 141 ordinary routes the edited policy shows no reproducible regression. In MetaDrive, all 18 sessions significantly improve a policy under localization drift; with retention checks, drifted success doubles from 21.0 % to 42.9 % while clean success stays at 98.8 %.</p>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" class="dark2">
+  <div class="wrap">
+    <div class="kicker">The WSP process</div>
+    <h2>Read. Write. Verify.</h2>
+    <p class="lead">The policy stays frozen. The agent treats its weights as a program: it reads what the units compute, writes new values in closed form, and submits only what passes the checks. Every panel below is drawn from the files of the main session.</p>
+
+    <div class="stepper" id="stepper">
+      <div class="steptabs" role="tablist">
+        <button class="steptab on" data-s="0" role="tab"><span class="n">1</span><span><b>Read</b><i>find free capacity</i></span><span class="bar"><span></span></span></button>
+        <button class="steptab" data-s="1" role="tab"><span class="n">2</span><span><b>Write</b><i>a cut-in detector</i></span><span class="bar"><span></span></span></button>
+        <button class="steptab" data-s="2" role="tab"><span class="n">3</span><span><b>Verify</b><i>checks before submission</i></span><span class="bar"><span></span></span></button>
+        <button class="linkbtn" id="stepPlay" type="button">Pause</button>
+      </div>
+
+      <div class="steppanel on" data-s="0">
+        <div class="pgrid">
+          <div class="ptext">
+            <h3>256 hidden units of the speed head</h3>
+            <p>The agent replays the recorded decoder inputs through the speed head and counts how often each hidden unit is active on the <b id="rdFrames">2,005</b> recorded practice frames.</p>
+            <p><b class="amber" id="rdDead">16</b> units never fire. Editing a silent unit changes the output only where its new input is positive, so the agent picks one of them: <b class="teal">unit 5</b>.</p>
+            <div class="legend"><span><i class="sw" style="background:linear-gradient(90deg,#16233f,#5B8DEF)"></i>share of frames active</span><span><i class="sw" style="background:#F2B24C"></i>never active</span><span><i class="sw ring"></i>unit 5</span></div>
+            <div class="readout" id="rdOut">hover a unit</div>
+          </div>
+          <div class="pviz"><canvas id="unitGrid" width="560" height="560" aria-label="Grid of the 256 hidden units coloured by how often they fire"></canvas></div>
+        </div>
+      </div>
+
+      <div class="steppanel" data-s="1">
+        <div class="pgrid">
+          <div class="ptext">
+            <h3>One ridge solution, written into unit 5</h3>
+            <p>The agent labels windows of frames around each recorded cut-in, solves one weighted ridge regression on the decoder outputs, and writes the result into row 5 of the first layer.</p>
+            <div class="formula">h<sub>5</sub> = ReLU( w<sup>T</sup>q + b &minus; 0.6 )<br><span>stop logit += 60 &middot; h<sub>5</sub></span></div>
+            <p>256 input weights, 1 bias and 8 output weights change: <b class="blue">265 numbers</b>. The unit is wired to the stop class only.</p>
+            <div class="toggle" id="wrToggle"><button data-m="0" type="button">Before</button><button data-m="1" class="on" type="button">After</button></div>
+          </div>
+          <div class="pviz">
+            <div class="vizlab">Input weights of unit 5 (256 values)</div>
+            <canvas id="wBars" width="760" height="230" aria-label="Input weights of unit 5 before and after the edit"></canvas>
+            <div class="twocol">
+              <div><div class="vizlab">Outgoing weights to the 8 speed classes</div><canvas id="outBars" width="360" height="200" aria-label="Outgoing weights of unit 5"></canvas></div>
+              <div><div class="vizlab">Detector score on recorded frames</div><canvas id="scoreHist" width="360" height="200" aria-label="Histogram of the detector score"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steppanel" data-s="2">
+        <div class="pgrid">
+          <div class="ptext">
+            <h3>Seven candidates, one submission</h3>
+            <p>Each candidate first runs an offline regression check on recorded ordinary driving: at most 2 % of brake decisions may flip, with limits on speed and route changes. Candidates then drive the practice routes in closed loop.</p>
+            <p>The broker accepts a submission only if the candidate passes the checks. The agent submits the detector with gain 60; a higher gain fixed one more route and lost two others.</p>
+            <div class="legend"><span><i class="dot ok"></i>route passed</span><span><i class="dot ko"></i>route failed</span><span><i class="sw" style="background:#FF5D5D"></i>2 % limit</span></div>
+          </div>
+          <div class="pviz"><div class="ledger" id="ledger"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow" id="flow">
+      <div class="flowHead">
+        <h3>How one session runs</h3>
+        <button class="linkbtn" id="flowPlay" type="button">Pause</button>
+      </div>
+      <ol class="flowSteps" id="flowSteps">
+        <li data-k="0"><b>Frozen policy</b><span>Only a few tensors of the planning decoder are editable.</span></li>
+        <li data-k="1"><b>Diagnose</b><span>The agent reads the weights and the recordings in a sandbox.</span></li>
+        <li data-k="2"><b>Write</b><span>It computes new values in closed form: 265 of 69 M weights.</span></li>
+        <li data-k="3"><b>Verify</b><span>A broker outside the sandbox runs the checks and the rollouts.</span></li>
+        <li data-k="4"><b>Submit</b><span>One submission passes the gate and is tested in unseen towns.</span></li>
+      </ol>
+      <div class="flowFig"><div class="flowInner">
+        <img src="assets/img/method.png" alt="Method overview: the frozen policy, the agent in a sandbox, the broker that runs the checks, and the submission gate" loading="lazy">
+        <i class="cv" data-k="1" style="left:36.75%;top:0;width:29.55%;height:36%"></i>
+        <i class="cv" data-k="2" style="left:1.2%;top:37%;width:34.3%;height:34.5%"></i>
+        <i class="cv" data-k="2" style="left:36.75%;top:36%;width:29.55%;height:19.5%"></i>
+        <i class="cv" data-k="3" style="left:36.75%;top:55.5%;width:29.55%;height:19.5%"></i>
+        <i class="cv" data-k="3" style="left:66.3%;top:0;width:33.7%;height:81.5%"></i>
+        <i class="cv" data-k="4" style="left:36.75%;top:75%;width:29.55%;height:7%"></i>
+        <i class="cv" data-k="4" style="left:36.75%;top:80.5%;width:63.25%;height:18.5%"></i>
+      </div></div>
+      <p class="note">Overview from the paper, built up step by step. The agent works in a sandbox with no network; a broker outside it runs every rollout, enforces the budget and keeps a hash-chained ledger.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEURON ================= -->
+<section id="neuron">
+  <div class="wrap">
+    <div class="kicker">The edit at work</div>
+    <h2>Watch the neuron fire</h2>
+    <p class="lead">The same held-out route, driven by the original and the edited policy. The traces below are the recorded signals of the two runs; the cursor follows the video. The edited unit crosses its threshold about two seconds before the lane change, and the car is standing when the other car enters its lane.</p>
+    <div class="caseGrid">
+      <div class="vcard bad"><div class="vtag"><b>Original</b><span class="chip red hide" id="fwChipA">collision</span></div>
+        <video id="fwA" src="assets/videos/S7_h_11_base.mp4" poster="assets/videos/S7_h_11_base.jpg" muted playsinline preload="metadata"></video></div>
+      <div class="vcard good"><div class="vtag"><b>DriveSurgeon</b><span class="chip teal hide" id="fwChipB">unit 5 active</span></div>
+        <video id="fwB" src="assets/videos/S7_h_11_edit.mp4" poster="assets/videos/S7_h_11_edit.jpg" muted playsinline preload="metadata"></video></div>
+    </div>
+    <div class="traceBox">
+      <div class="traceCtl"><button class="pbtn" id="fwPlay" type="button">Play</button><span id="fwClock">0.0 s</span>
+        <span class="legend"><span><i class="sw" style="background:#A3A9B2"></i>original</span><span><i class="sw" style="background:#5B8DEF"></i>DriveSurgeon</span><span><i class="sw dash"></i>the edit applied to the original run's inputs</span></span></div>
+      <canvas id="traces" width="1120" height="430" aria-label="Unit 5 activation, stop probability, speed and gap over time for both runs"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REPLAY ================= -->
+<section id="replay" class="dark2">
+  <div class="wrap">
+    <div class="kicker">One session, replayed</div>
+    <h2>3 h 03 min, 12 charged requests, 86 route runs</h2>
+    <p class="lead">The agent's own messages and commands, in order. Dots on the timeline are requests to the broker; click a marker to jump to a decision.</p>
+    <div class="replay">
+      <div class="rpTop">
+        <button class="pbtn" id="rpPlay" type="button">Play</button>
+        <div class="rpClock" id="rpClock">00:00:00</div>
+        <div class="rpStat"><span>requests</span><b id="rpReq">0</b></div>
+        <div class="rpStat"><span>route runs</span><b id="rpEps">0</b></div>
+        <div class="rpStat wide"><span>candidate under test</span><b id="rpCand">original weights</b></div>
+      </div>
+      <div class="timeline" id="rpLine"><div class="fill" id="rpFill"></div><div class="head" id="rpHead"></div></div>
+      <div class="markers" id="rpMarkers"></div>
+      <div class="term" id="rpTerm" aria-live="off"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="wrap">
+    <div class="kicker">Results</div>
+    <h2>Fixes the failure, keeps ordinary driving</h2>
+    <p class="lead">Held-out cut-in routes: 12 routes in two towns the agent never drove. Held-out ordinary routes: 141 routes the original policy completed. Strict success means the route is completed with no infraction other than low speed.</p>
+    <div class="resGrid">
+      <div class="card"><h3>Held-out cut-in routes, strict success</h3><div id="barsF" class="bars"></div>
+        <p class="note">Pass 1 of two; fixed / broken routes against the original policy in brackets.</p></div>
+      <div class="card"><h3>Held-out ordinary routes, completed in one pass</h3><div id="barsK" class="bars"></div>
+        <p class="note">Each of the nine failures of DriveSurgeon also fails for the original policy in a rerun or does not recur.</p></div>
+    </div>
+    <div class="resGrid three">
+      <div class="card stat"><div class="sv"><span class="grey">66.0</span> &rarr; <span class="teal">93.3</span></div><div class="sl">driving score on the held-out cut-in routes; collisions fall from 9 routes to 2</div></div>
+      <div class="card stat"><div class="sv"><span class="grey">2/12</span> vs <span class="teal">10/12</span></div><div class="sl">random search with the same budget against the agent's edit</div></div>
+      <div class="card stat"><div class="sv"><span class="amber">27.7 %</span></div><div class="sl">of ordinary routes stalled by an agent that practised only on the failing scenario</div></div>
+    </div>
+    <div class="card md">
+      <h3>MetaDrive, localization drift: 18 sessions on two policies</h3>
+      <div class="mdGrid">
+        <canvas id="mdScatter" width="620" height="380" aria-label="Clean success against drifted success for every MetaDrive session"></canvas>
+        <div>
+          <p>Every session improves drifted success significantly over the policy it edited (exact McNemar test on 300 paired episodes).</p>
+          <p>Without a retention requirement, seven sessions reach <b class="amber">56.0 %</b> drifted success but clean success drops to 68.9 %. With the requirement and a hidden regression test, five sessions keep clean success at <b class="teal">98.8 %</b> and double drifted success to <b class="teal">42.9 %</b>.</p>
+          <div class="legend col"><span><i class="dot" style="background:#A3A9B2"></i>original policy</span><span><i class="dot" style="background:#F2B24C"></i>WSP, no retention (7)</span><span><i class="dot" style="background:#8D9BB5"></i>WSP, clean practice (3)</span><span><i class="dot" style="background:#19C7A5"></i>DriveSurgeon, with retention (5)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="dark2">
+  <div class="wrap">
+    <div class="kicker">Videos</div>
+    <h2>Original policy and edited policy, side by side</h2>
+    <p class="lead">Recorded re-runs on held-out routes. Click a pair to play both clips in sync. One pair shows a failure of the edit, and the last pair compares the scenario-only edit with the full edit on an ordinary route.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BIBTEX ================= -->
+<section id="bibtex">
+  <div class="wrap narrow">
+    <div class="kicker">BibTeX</div>
+    <pre id="bib">@misc{li2026drivesurgeon,
+  title  = {DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing},
+  author = {Li, Zirui and Mao, Zhiqi and Wu, Dongming and Huang, Qihang and Chen, Zhan and
+            Wang, Zhidong and Shan, Zitong and Liu, Ziwei and Lv, Chen},
+  year   = {2026},
+  note   = {Manuscript in preparation}
+}</pre>
+    <button class="pbtn" id="bibCopy" type="button">Copy</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">DriveSurgeon project page. Simulation: CARLA 0.9.15; policy: TransFuser v6 (LEAD). All plots are drawn from the recorded session and evaluation files.</div></footer>
+<script src="data/data.js?v=24"></script>
+<script src="assets/js/main.js?v=24"></script>
+</body>
+</html>
