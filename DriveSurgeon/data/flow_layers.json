@@ -1,0 +1,132 @@
+{
+ "w": 2148,
+ "h": 726,
+ "layers": [
+  {
+   "file": "L00_polPanel.png",
+   "name": "polPanel",
+   "step": 0,
+   "n": 2
+  },
+  {
+   "file": "L01_pipeline.png",
+   "name": "pipeline",
+   "step": 0,
+   "n": 40
+  },
+  {
+   "file": "L02_heads.png",
+   "name": "heads",
+   "step": 0,
+   "n": 7
+  },
+  {
+   "file": "L03_legend.png",
+   "name": "legend",
+   "step": 0,
+   "n": 6
+  },
+  {
+   "file": "L04_agentPanel.png",
+   "name": "agentPanel",
+   "step": 1,
+   "n": 9
+  },
+  {
+   "file": "L05_read.png",
+   "name": "read",
+   "step": 1,
+   "n": 2
+  },
+  {
+   "file": "L06_diagnose.png",
+   "name": "diagnose",
+   "step": 1,
+   "n": 10
+  },
+  {
+   "file": "L07_write.png",
+   "name": "write",
+   "step": 2,
+   "n": 9
+  },
+  {
+   "file": "L08_zoomHead.png",
+   "name": "zoomHead",
+   "step": 2,
+   "n": 102
+  },
+  {
+   "file": "L09_editUnit.png",
+   "name": "editUnit",
+   "step": 2,
+   "n": 14
+  },
+  {
+   "file": "L10_writeArrow.png",
+   "name": "writeArrow",
+   "step": 2,
+   "n": 2
+  },
+  {
+   "file": "L11_verify.png",
+   "name": "verify",
+   "step": 3,
+   "n": 7
+  },
+  {
+   "file": "L12_loop.png",
+   "name": "loop",
+   "step": 3,
+   "n": 2
+  },
+  {
+   "file": "L13_brokerPanel.png",
+   "name": "brokerPanel",
+   "step": 3,
+   "n": 7
+  },
+  {
+   "file": "L14_qk.png",
+   "name": "qk",
+   "step": 3,
+   "n": 2
+  },
+  {
+   "file": "L15_rollouts.png",
+   "name": "rollouts",
+   "step": 3,
+   "n": 6
+  },
+  {
+   "file": "L16_regress.png",
+   "name": "regress",
+   "step": 3,
+   "n": 6
+  },
+  {
+   "file": "L17_ledger.png",
+   "name": "ledger",
+   "step": 3,
+   "n": 4
+  },
+  {
+   "file": "L18_yk.png",
+   "name": "yk",
+   "step": 3,
+   "n": 2
+  },
+  {
+   "file": "L19_submit.png",
+   "name": "submit",
+   "step": 4,
+   "n": 6
+  },
+  {
+   "file": "L20_heldout.png",
+   "name": "heldout",
+   "step": 4,
+   "n": 7
+  }
+ ]
+}

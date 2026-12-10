@@ -1,7 +1,7 @@
 /* DriveSurgeon project page. Plain JS, no libraries. Data: data/{wsp,edit,forward,session,media}.json */
 (function () {
   "use strict";
-  var V = "25", C = { bg: "#081020", line: "#1E2A44", text: "#E8EDF7", mute: "#93A1BB", dim: "#5E6C88", blue: "#5B8DEF", teal: "#19C7A5", red: "#FF5D5D", amber: "#F2B24C", grey: "#A3A9B2" };
+  var V = "26", C = { bg: "#081020", line: "#1E2A44", text: "#E8EDF7", mute: "#93A1BB", dim: "#5E6C88", blue: "#5B8DEF", teal: "#19C7A5", red: "#FF5D5D", amber: "#F2B24C", grey: "#A3A9B2" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -282,14 +282,29 @@
   /* ---------- overview figure, built up step by step ---------- */
   (function flow() {
     var box = $("flow"); if (!box) return;
-    var items = box.querySelectorAll("#flowSteps li"), covers = box.querySelectorAll(".cv"), btn = $("flowPlay"), N = items.length, k = N - 1, playing = !REDUCED, vis = false, timer = null;
-    function show(n) { k = n; items.forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); covers.forEach(function (c) { c.classList.toggle("off", +c.dataset.k <= n); }); }
-    function next() { clearTimeout(timer); if (!playing || !vis) return; timer = setTimeout(function () { show((k + 1) % N); next(); }, k === N - 1 ? 4200 : 2600); }
-    items.forEach(function (li) { li.addEventListener("click", function () { playing = false; btn.textContent = "Play"; clearTimeout(timer); show(+li.dataset.k); }); });
-    btn.addEventListener("click", function () { playing = !playing; btn.textContent = playing ? "Pause" : "Play"; if (playing) { show(0); next(); } else clearTimeout(timer); });
-    show(N - 1); if (REDUCED) { btn.textContent = "Play"; return; }
+    var items = box.querySelectorAll("#flowSteps li"), layers = [].slice.call(box.querySelectorAll("img.ly")), btn = $("flowPlay"),
+        N = items.length, k = N - 1, playing = !REDUCED, vis = false, timer = null, pend = [], GAP = 480;
+    function perStep(n) { return layers.filter(function (l) { return +l.dataset.k === n; }).length; }
+    function clearPend() { pend.forEach(clearTimeout); pend = []; }
+    // show step n: earlier steps appear at once, step n's elements come in one by one (as in a slide build), later ones hide
+    function show(n, animate) {
+      clearPend(); k = n;
+      items.forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); });
+      layers.forEach(function (l) {
+        var s = +l.dataset.k, i = +l.dataset.i;
+        if (s < n || (s === n && !animate)) { l.classList.add("now"); l.classList.add("on"); void l.offsetWidth; l.classList.remove("now"); }
+        else if (s > n) { l.classList.add("now"); l.classList.remove("on"); void l.offsetWidth; l.classList.remove("now"); }
+        else { l.classList.add("now"); l.classList.remove("on"); void l.offsetWidth; l.classList.remove("now");
+               pend.push(setTimeout(function () { l.classList.add("on"); }, 150 + i * GAP)); }
+      });
+    }
+    function dwell(n) { return 150 + perStep(n) * GAP + (n === N - 1 ? 3600 : 1500); }
+    function next() { clearTimeout(timer); if (!playing || !vis) return; timer = setTimeout(function () { show((k + 1) % N, true); next(); }, dwell(k)); }
+    items.forEach(function (li) { li.addEventListener("click", function () { playing = false; btn.textContent = "Play"; clearTimeout(timer); show(+li.dataset.k, !REDUCED); }); });
+    btn.addEventListener("click", function () { playing = !playing; btn.textContent = playing ? "Pause" : "Play"; if (playing) { show(0, true); next(); } else { clearTimeout(timer); } });
+    show(N - 1, false); if (REDUCED) { btn.textContent = "Play"; return; }
     var started = false;
-    onView(box.querySelector(".flowFig"), function (v) { vis = v; if (v && playing) { if (!started) { started = true; show(0); } next(); } else clearTimeout(timer); }, { threshold: 0.35 });
+    onView(box.querySelector(".flowFig"), function (v) { vis = v; if (v && playing) { if (!started) { started = true; show(0, true); } next(); } else clearTimeout(timer); }, { threshold: 0.35 });
   })();
 
   $("bibCopy").addEventListener("click", function () { var b = this; (navigator.clipboard ? navigator.clipboard.writeText($("bib").textContent) : Promise.reject()).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); }, function () {}); });

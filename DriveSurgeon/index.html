@@ -9,7 +9,7 @@
 <meta property="og:description" content="An LLM agent edits 265 weights of a frozen driving policy: cut-in success in unseen towns rises from 3/12 to 10/12, with no reproducible regression on 141 ordinary routes.">
 <meta property="og:image" content="assets/img/teaser.png">
 <link rel="icon" type="image/png" href="assets/img/logo.png">
-<link rel="stylesheet" href="assets/css/style.css?v=25">
+<link rel="stylesheet" href="assets/css/style.css?v=26">
 </head>
 <body>
 
@@ -167,17 +167,30 @@
         <li data-k="3"><b>Verify</b><span>A broker outside the sandbox runs the checks and the rollouts.</span></li>
         <li data-k="4"><b>Submit</b><span>One submission passes the gate and is tested in unseen towns.</span></li>
       </ol>
-      <div class="flowFig"><div class="flowInner">
-        <img src="assets/img/method.png" alt="Method overview: the frozen policy, the agent in a sandbox, the broker that runs the checks, and the submission gate" loading="lazy">
-        <i class="cv" data-k="1" style="left:36.75%;top:0;width:29.55%;height:36%"></i>
-        <i class="cv" data-k="2" style="left:1.2%;top:37%;width:34.3%;height:34.5%"></i>
-        <i class="cv" data-k="2" style="left:36.75%;top:36%;width:29.55%;height:19.5%"></i>
-        <i class="cv" data-k="3" style="left:36.75%;top:55.5%;width:29.55%;height:19.5%"></i>
-        <i class="cv" data-k="3" style="left:66.3%;top:0;width:33.7%;height:81.5%"></i>
-        <i class="cv" data-k="4" style="left:36.75%;top:75%;width:29.55%;height:7%"></i>
-        <i class="cv" data-k="4" style="left:36.75%;top:80.5%;width:63.25%;height:18.5%"></i>
-      </div></div>
-      <p class="note">Overview from the paper, built up step by step. The agent works in a sandbox with no network; a broker outside it runs every rollout, enforces the budget and keeps a hash-chained ledger.</p>
+      <div class="flowFig"><div class="flowInner" role="img" aria-label="Overview of DriveSurgeon: frozen policy, LLM agent in a sandbox, broker outside it, submission gate and held-out evaluation" style="aspect-ratio:2148/726">
+          <img class="ly" data-k="0" data-i="0" src="assets/img/flow/L00_polPanel.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="0" data-i="1" src="assets/img/flow/L01_pipeline.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="0" data-i="2" src="assets/img/flow/L02_heads.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="0" data-i="3" src="assets/img/flow/L03_legend.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="1" data-i="0" src="assets/img/flow/L04_agentPanel.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="1" data-i="1" src="assets/img/flow/L05_read.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="1" data-i="2" src="assets/img/flow/L06_diagnose.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="2" data-i="0" src="assets/img/flow/L07_write.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="2" data-i="1" src="assets/img/flow/L08_zoomHead.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="2" data-i="2" src="assets/img/flow/L09_editUnit.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="2" data-i="3" src="assets/img/flow/L10_writeArrow.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="0" src="assets/img/flow/L11_verify.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="1" src="assets/img/flow/L12_loop.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="2" src="assets/img/flow/L13_brokerPanel.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="3" src="assets/img/flow/L14_qk.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="4" src="assets/img/flow/L15_rollouts.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="5" src="assets/img/flow/L16_regress.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="6" src="assets/img/flow/L17_ledger.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="3" data-i="7" src="assets/img/flow/L18_yk.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="4" data-i="0" src="assets/img/flow/L19_submit.png" alt="" loading="lazy" decoding="async">
+          <img class="ly" data-k="4" data-i="1" src="assets/img/flow/L20_heldout.png" alt="" loading="lazy" decoding="async">
+        </div></div>
+      <p class="note">The overview figure of the paper, built up element by element. The agent works in a sandbox with no network; a broker outside it runs every rollout, enforces the budget and keeps a hash-chained ledger.</p>
     </div>
   </div>
 </section>
@@ -281,7 +294,7 @@
 </main>
 
 <footer><div class="wrap">DriveSurgeon project page. Simulation: CARLA 0.9.15; policy: TransFuser v6 (LEAD). All plots are drawn from the recorded session and evaluation files.</div></footer>
-<script src="data/data.js?v=25"></script>
-<script src="assets/js/main.js?v=25"></script>
+<script src="data/data.js?v=26"></script>
+<script src="assets/js/main.js?v=26"></script>
 </body>
 </html>
