@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALTER · Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning</title>
+<meta name="description" content="ALTER (Agent-Led Tuning-free Editing for Robots): gradient LoRA learns a new task; an LLM agent then edits the LoRA weights with a closed-form program and restores the old skills. Interactive project page with real weights, real agent sessions and real rollouts.">
+<meta property="og:title" content="ALTER · Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning">
+<meta property="og:description" content="ALTER: gradient LoRA learns a new task; an LLM agent then edits the LoRA weights with a closed-form program and restores the old skills.">
+<meta property="og:image" content="assets/img/poster_explainer.jpg">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>ALTER</span></a>
+    <nav id="nav">
+      <a href="#problem">Problem</a><a href="#process">Process</a><a href="#strength">Strength</a>
+      <a href="#agent">Agent</a><a href="#results">Results</a><a href="#rollouts">Rollouts</a><a href="#videos">Video</a>
+    </nav>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <canvas id="hero-cv" aria-hidden="true"></canvas>
+  <div class="hero-legend rise d6" aria-hidden="true">
+    live: a real LoRA factor <b class="terra">A</b> (layer 16, 32 × 96 shown)<br>being edited into <b class="green">A′</b> by the agent's program
+  </div>
+  <div class="wrap">
+    <div class="kicker rise d1"><b>Weight-space programming</b><span>π<sub>0.5</sub> · LIBERO-PRO · continual learning</span></div>
+    <h1 class="rise d2"><span class="l1">Learn,</span><span class="l2"><em>then</em><span class="ed">Edit</span></span></h1>
+    <p class="sub rise d3">LLM-Agent Weight-Space Programming for Continual VLA Learning</p>
+    <p class="method rise d3"><b>ALTER</b> · <b>A</b>gent-<b>L</b>ed <b>T</b>uning-free <b>E</b>diting for <b>R</b>obots</p>
+    <p class="authors rise d4">Zirui Li<sup>1</sup>, Zhiqi Mao<sup>1</sup>, Dongming Wu<sup>2</sup>, Qihang Huang<sup>1</sup>, Yangang Ren<sup>1</sup>, Boyu Ma<sup>1</sup>, Ziwei Liu<sup>3,&dagger;</sup>, Chen Lv<sup>1,&dagger;</sup></p>
+    <p class="affil rise d4"><sup>1</sup> School of Mechanical and Aerospace Engineering, Nanyang Technological University ·
+      <sup>2</sup> MMLab, The Chinese University of Hong Kong · <sup>3</sup> S-Lab, Nanyang Technological University · <sup>&dagger;</sup> Corresponding authors</p>
+    <div class="logos rise d4">
+      <img src="assets/img/logos/ntu.png" alt="Nanyang Technological University" title="Nanyang Technological University">
+      <img class="chip" src="assets/img/logos/cuhk.png" alt="The Chinese University of Hong Kong" title="The Chinese University of Hong Kong">
+    </div>
+    <div class="cta rise d5">
+      <a class="btn pri" href="#process">See the process ↓</a>
+      <a class="btn" href="paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+      <a class="btn" href="https://github.com/lzrbit/ALTER" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://huggingface.co/datasets/lzrbit/ALTER" target="_blank" rel="noopener">Hugging Face</a>
+      <a class="btn" href="#videos">Video</a>
+    </div>
+    <div class="stats rise d6">
+      <div class="stat"><div class="v blue"><s id="st-new-l"></s>→<span id="st-new-e"></span><small>%</small></div><p><b>New-task success</b>, LoRA → edited. The edit keeps 94% of LoRA's new-task gain.</p></div>
+      <div class="stat"><div class="v gold"><s id="st-old-l"></s>→<span id="st-old-e"></span><small>%</small></div><p><b>Old-task success</b>, LoRA → edited, on held-out episodes the agent never saw.</p></div>
+      <div class="stat"><div class="v green">88–94<small>%</small></div><p><b>of LoRA's forgetting removed</b> in all four independent agent sessions, as submitted.</p></div>
+      <div class="stat"><div class="v purple">&lt; 1<small>hour</small></div><p><b>per agent session</b>: 12–16 tool calls, no gradient step, one closed-form program.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="01">The problem</div>
+    <h2 class="reveal">Same words, <em>swapped</em> objects</h2>
+    <p class="lead reveal">A deployed vision-language-action policy has to keep learning. We fine-tune π<sub>0.5</sub> with LoRA on a LIBERO-PRO task that keeps an old instruction but swaps the object positions. The new task is learned, and the old task that shares its instruction collapses with it.</p>
+    <p class="instr reveal"><span>Instruction shared by the new task and old task a</span>“<span id="instr-text" style="all:unset"></span>”</p>
+    <div class="tasks" id="tasks"></div>
+    <p class="note reveal" style="margin-top:14px">Old task a is <b>guarded</b>: a few of its practice demonstrations are visible while editing. Tasks b1–d are <b>hidden</b> and never observed. Old-task success is the mean over a, b1, b2 and c; d is a control task.</p>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="02">Weight-space programming, step by step</div>
+    <h2 class="reveal">Learn with gradients. <em>Then</em> edit the weights.</h2>
+    <p class="lead reveal">Gradient LoRA provides plasticity. A language-model agent provides stability: it reads statistics of the trained network, writes a short closed-form program that edits the LoRA factor <span class="math">A</span>, checks it in simulation and submits it. Everything below is drawn from one real layer and one real agent session.</p>
+    <div class="rail reveal" id="rail" role="tablist" aria-label="Process steps"></div>
+    <button class="btn playall reveal" id="playall" type="button">▶ Play all six steps</button>
+
+    <div class="scrolly">
+      <div class="steps" id="steps">
+        <article class="step" data-scene="learn" style="--c:var(--terra)">
+          <div class="n">1</div><h3>Learn</h3>
+          <p>LoRA fine-tuning (rank 32 on all 130 linear modules of the action expert, 938 steps, 42 demonstrations) teaches π<sub>0.5</sub> the swapped layout: <b>new-task success rises from 20.0% to 73.7%</b>.</p>
+          <p>The same update fires on old-task inputs. <b>Old-task success falls from 97.5% to 26.0%</b>, and the two old tasks that share the new task's motion are nearly erased.</p>
+          <div class="src">held-out, 600 episodes per method · Tables I–II</div>
+        </article>
+        <article class="step" data-scene="read" style="--c:var(--blue)">
+          <div class="n">2</div><h3>Read</h3>
+          <p>Whether an update harms an old task depends on <b>which inputs it responds to</b>. One teacher-forced forward pass records, for every adapted layer, the second moment of its inputs on the new task, <span class="math blue">C<sub>n</sub></span>, and on the guarded old tasks, <span class="math gold">C<sub>g</sub></span>.</p>
+          <p>The agent reads these matrices, the frozen base weights and the LoRA factors through a sandboxed Python tool. Nothing else about the policy is visible to it.</p>
+          <div class="src">real 64 × 64 block of each matrix, shown as correlations</div>
+        </article>
+        <article class="step" data-scene="write" style="--c:var(--purple)">
+          <div class="n">3</div><h3>Write</h3>
+          <p>The agent (GPT-6 Astra, seven tools, a fixed budget) writes a program instead of taking gradient steps. For every layer it solves one linear system:</p>
+          <p><b>keep</b> the update's response on new-task inputs, <b>penalise</b> it on guarded inputs with strength <span class="math">s</span>, and add a small ridge <span class="math">μ</span>. Only the factor <span class="math">A</span> changes; <span class="math">B</span> and the rank stay as they are.</p>
+          <div class="src">the code is the program submitted in the s = 0.5 session, verbatim</div>
+        </article>
+        <article class="step" data-scene="edit" style="--c:var(--green)">
+          <div class="n">4</div><h3>Edit</h3>
+          <p>Running the program turns <span class="math terra">A</span> into <span class="math green">A′</span> in closed form. In the generalized eigenbasis of the two moments, the edit multiplies the update along direction <span class="math">i</span> by <span class="math">1 / (1 + s·λ<sub>i</sub>)</span>, where <span class="math">λ<sub>i</sub></span> is the ratio of guarded to new-task input energy.</p>
+          <p>Directions the new task uses are <b>kept</b>; directions dominated by old-task inputs are <b>squeezed</b>. On this layer at <span class="math">s</span> = 0.5, the gain stays above 0.5 in 469 of 1024 directions and drops below 0.1 in 117.</p>
+          <div class="src">editing all 130 modules takes 36 s on eight CPU threads</div>
+        </article>
+        <article class="step" data-scene="verify" style="--c:var(--purple)">
+          <div class="n">5</div><h3>Verify</h3>
+          <p>Candidates can only be compared in closed loop. The agent spends its budget of <b>200 practice episodes</b>: it tests <span class="math">s</span> = 0.5 and <span class="math">s</span> = 2 on the same 60 episodes, keeps 0.5 because it scores higher on the stated objective, and confirms it on 80 unused episodes.</p>
+          <p>On submission the program is re-executed in a fresh sandbox and accepted only if the rebuilt adapter is <b>bit-identical</b> to the tested one.</p>
+          <div class="src">every square is one real practice episode of that session</div>
+        </article>
+        <article class="step" data-scene="deploy" style="--c:var(--green)">
+          <div class="n">6</div><h3>Deploy</h3>
+          <p>The edited adapter has the same format as the LoRA and is deployed the same way. On the held-out set, which the agent never observed, it reaches <b>70.7% new-task and 89.2% old-task success</b>.</p>
+          <p>Tier c is a hidden task that no part of the procedure observed; it recovers from 4% to 78%. Some forgetting remains on the two tiers that share the new task's motion.</p>
+          <div class="src">held-out · per-tier values from Table II</div>
+        </article>
+      </div>
+
+      <div class="stage" id="stage" aria-live="off">
+        <!-- 1 LEARN -->
+        <div class="scene" id="sc-learn">
+          <div class="sc-head"><span class="tag terra">gradient LoRA</span><span>B·A added to 130 modules · 14.1M parameters (0.39%)</span></div>
+          <div class="sc-grow">
+            <div class="duo opt">
+              <figure class="shot" style="--c:var(--blue)"><img id="im-new" alt="New task scene: objects swapped"><figcaption><b>New task</b> · objects swapped</figcaption></figure>
+              <figure class="shot" style="--c:var(--gold)"><img id="im-a" alt="Old task a scene: original layout"><figcaption><b>Old task a</b> · original layout</figcaption></figure>
+            </div>
+            <div class="meter" style="--c:var(--blue)" data-k="new"><div class="lab">New-task success <small>· π0.5 → LoRA</small></div><div class="num"><span>0</span><small>%</small></div><div class="track"><div class="fill"></div><div class="ghost" data-l="π0.5"></div></div></div>
+            <div class="meter" style="--c:var(--gold)" data-k="old"><div class="lab">Old-task success <small>· π0.5 → LoRA</small></div><div class="num"><span>0</span><small>%</small></div><div class="track"><div class="fill"></div><div class="ghost" data-l="π0.5"></div></div></div>
+            <div class="chips" id="learn-chips"></div>
+          </div>
+        </div>
+        <!-- 2 READ -->
+        <div class="scene" id="sc-read">
+          <div class="sc-head"><span class="tag blue">kernel_exec</span><span>ACTS("newtask", key)["second"] · ACTS("guard_practice", key)["second"]</span></div>
+          <div class="sc-grow">
+            <div class="heats">
+              <div class="heat" style="--c:var(--blue)"><div class="hl"><span class="math">C<sub>n</sub> = 𝔼<sub>new</sub>[x x<sup>⊤</sup>]</span><span>new-task inputs<br>264 samples</span></div><canvas id="cv-cn" width="512" height="512"></canvas></div>
+              <div class="heat" style="--c:var(--gold)"><div class="hl"><span class="math">C<sub>g</sub> = 𝔼<sub>guard</sub>[x x<sup>⊤</sup>]</span><span>guarded old-task inputs<br>task a + 18 anchor tasks</span></div><canvas id="cv-cg" width="512" height="512"></canvas></div>
+            </div>
+            <div class="chips"><span class="chip" id="read-mod"></span><span class="chip">1024 input dimensions · first 64 shown</span><span class="chip">recorded once for all 130 modules</span></div>
+          </div>
+        </div>
+        <!-- 3 WRITE -->
+        <div class="scene" id="sc-write">
+          <div class="sc-head"><span class="tag purple">ALTER · GPT-6 Astra</span><span>closed-form only: no gradients, one linear solve per module</span></div>
+          <div class="sc-grow">
+            <div class="quote opt"><img src="assets/img/astra.png" alt=""><div><q id="write-quote"></q><cite>agent message 1, s = 0.5 session</cite></div></div>
+            <div class="code" id="write-code" aria-label="Program submitted by the agent"></div>
+            <div class="formula" id="write-formula" aria-label="A prime equals A times C n times the inverse of C n plus s C g plus mu I">
+              <span class="fo">A′</span> <span class="fo">=</span> <span class="fa">A</span> <span class="fn">C<sub>n</sub></span> <span class="fp">(</span><span class="fn">C<sub>n</sub></span> <span class="fs">+ s</span> <span class="fg">C<sub>g</sub></span> <span class="fm">+ μI</span><span class="fp">)<sup>−1</sup></span>
+            </div>
+          </div>
+        </div>
+        <!-- 4 EDIT -->
+        <div class="scene" id="sc-edit">
+          <div class="sc-head"><span class="tag green">closed-form edit</span><span id="edit-mod"></span></div>
+          <div class="sc-grow">
+            <div><div class="cv-lab"><span><b class="terra">A</b> (LoRA) → <b class="green">A′</b> (edited) · 32 × 96 of 32 × 1024</span><span id="edit-state">A</span></div><canvas class="cv" id="cv-a" style="aspect-ratio:3/1"></canvas></div>
+            <div><div class="cv-lab"><span>per-direction gain 1 / (1 + s·λ<sub>i</sub>), s = 0.5 · 1024 real directions, sorted</span><span><b class="green" id="edit-keep">0</b> kept &gt; 0.5 · <b class="gold" id="edit-sq">0</b> squeezed &lt; 0.1</span></div><canvas class="cv" id="cv-gain" style="aspect-ratio:3.2/1"></canvas></div>
+          </div>
+        </div>
+        <!-- 5 VERIFY -->
+        <div class="scene" id="sc-verify">
+          <div class="sc-head"><span class="tag purple">rollout</span><span>closed-loop practice episodes in simulation · held-out episodes are never visible</span></div>
+          <div class="sc-grow">
+            <div class="budget"><span>practice budget</span><div class="track"><div class="fill" id="ver-bud"></div></div><span><b id="ver-budn" style="color:var(--ink)">0</b> / 200 episodes</span></div>
+            <div class="rows" id="ver-rows"></div>
+            <div class="legend"><span style="--c:var(--green)"><i></i>edited policy succeeds</span><span><i style="background:#3a2622;box-shadow:inset 0 0 0 1.5px var(--terra)"></i>fails</span><span class="note">groups: new task · old task a · anchor tasks</span></div>
+            <div class="hash" id="ver-hash"></div>
+          </div>
+        </div>
+        <!-- 6 DEPLOY -->
+        <div class="scene" id="sc-deploy">
+          <div class="sc-head"><span class="tag green">held-out evaluation</span><span>600 episodes · unseen layouts and seeds · hidden tasks b1–d</span></div>
+          <div class="sc-grow">
+            <div class="big2">
+              <div class="bigcard" style="--c:var(--blue)"><div class="lab">New task</div><div class="num"><span id="dep-new">0</span><small>%</small></div><div class="cmp" id="dep-new-c"></div></div>
+              <div class="bigcard" style="--c:var(--gold)"><div class="lab">Old tasks</div><div class="num"><span id="dep-old">0</span><small>%</small></div><div class="cmp" id="dep-old-c"></div></div>
+            </div>
+            <div class="tiers" id="dep-tiers"></div>
+            <div class="legend"><span style="--c:var(--terra)"><i></i>LoRA</span><span style="--c:var(--green)"><i></i>edited by the agent (s = 0.5)</span><span class="note">a: guarded · b1, b2, c, d: hidden</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRENGTH ================= -->
+<section id="strength">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="03">One knob</div>
+    <h2 class="reveal">Drag the strength <em>s</em></h2>
+    <p class="lead reveal">The program has a single parameter. Raising <span class="math">s</span> squeezes more directions: old tasks come back, and the new task is gradually given up. The trade-off is provably monotone, so choosing <span class="math">s</span> is a one-dimensional search that practice rollouts can settle.</p>
+    <div class="lab-grid">
+      <div class="panel slider reveal">
+        <div class="top"><div class="sval"><span class="math">s =</span><span id="s-val">0.50</span></div><div class="sdesc" id="s-desc"></div></div>
+        <div class="sl-wrap"><input type="range" id="s-range" min="0" max="1000" value="350" step="1" aria-label="Edit strength s (log scale, 0.1 to 10)"><div class="ticks" id="s-ticks"></div></div>
+      </div>
+      <div class="panel reveal">
+        <div class="cv-lab"><span>gain per input direction, 1 / (1 + s·λ<sub>i</sub>) · computed live from 1024 real λ<sub>i</sub></span></div>
+        <canvas class="cv" id="lab-gain" style="aspect-ratio:2.1/1"></canvas>
+        <div class="readouts">
+          <div class="ro" style="--c:var(--green)"><div class="v" id="ro-keep">0</div><div class="l">directions with gain &gt; 0.5</div></div>
+          <div class="ro" style="--c:var(--gold)"><div class="v" id="ro-sq">0</div><div class="l">directions with gain &lt; 0.1</div></div>
+          <div class="ro" style="--c:var(--blue)"><div class="v" id="ro-en">0</div><div class="l">response kept on new-task inputs<sup>†</sup></div></div>
+          <div class="ro" style="--c:var(--gold)"><div class="v" id="ro-eg">0</div><div class="l">response left on guarded inputs<sup>†</sup></div></div>
+        </div>
+        <div class="cv-lab" style="margin-top:16px"><span>edited factor <b class="green">A′</b> of this layer<sup>†</sup></span><span id="lab-as"></span></div>
+        <canvas class="cv" id="lab-a" style="aspect-ratio:3/1"></canvas>
+        <p class="note" style="margin:10px 0 0"><sup>†</sup> Computed exactly at <span id="lab-slist"></span> for this one layer (recipe of the s = 0.5 session, μ fixed); the slider snaps these panels to the nearest computed value. At s = 0.5 the matrix equals the deployed adapter bit for bit.</p>
+      </div>
+      <div class="panel reveal">
+        <div class="cv-lab"><span>measured held-out success (600 episodes each)</span></div>
+        <canvas class="cv" id="lab-plane" style="aspect-ratio:1.25/1"></canvas>
+        <div class="measured" id="lab-measured"></div>
+        <table class="mtable" id="lab-table"><thead><tr><th>measured at</th><th>new</th><th>old</th></tr></thead><tbody></tbody></table>
+        <p class="note" style="margin:10px 0 0">Success rates are shown only where they were measured; nothing is interpolated. Line: the fixed program ALTER-R at s = 0.3, 1, 10. <span class="purple">★</span> agent sessions, as submitted (their recipes differ slightly in μ and guard weighting).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENT ================= -->
+<section id="agent">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="04">Inside the agent sessions</div>
+    <h2 class="reveal">Watch the agent <em>work</em></h2>
+    <p class="lead reveal">Four independent sessions received the same brief. Each is replayed here from its log: every tool call, every line of code and every message is verbatim. Sessions are named by the strength they submitted.</p>
+    <div class="sess">
+      <aside class="panel sess-side reveal">
+        <div class="tabs" id="sess-tabs" role="tablist" aria-label="Agent sessions"></div>
+        <div class="ctrl">
+          <button class="pri" id="sess-play" type="button">▶ Play</button>
+          <button id="sess-step" type="button">Step ›</button>
+          <button id="sess-all" type="button">Show all</button>
+          <button id="sess-reset" type="button">↺</button>
+        </div>
+        <div class="bud" id="sess-bud"></div>
+        <div class="sess-meta" id="sess-meta"></div>
+        <div class="gloss">In the agent's own words: <b>S</b> is the LoRA update, <b>v044</b> the base π<sub>0.5</sub> policy, <b>O4</b> a guard null-space projection, <b>P60</b> a fixed set of 60 practice episodes, <b>L</b> the learning gain and <b>R_guard</b> the guarded retention, both in points.</div>
+      </aside>
+      <div class="panel reveal" style="overflow:hidden">
+        <div class="scrub" id="sess-scrub" aria-label="Session timeline"></div>
+        <div class="log" id="sess-log" tabindex="0" aria-label="Session log"></div>
+      </div>
+    </div>
+    <div class="honest reveal"><b>What the agent did, and did not, contribute.</b> The task brief names the ridge form among the permitted operations, and a mechanical rule that picks <span class="math">s</span> from the same practice rollouts performs about as well. The agent does not find better edits than a simple rule; its contribution is a working, verified instantiation and a strength chosen from closed-loop evidence, obtained within an hour. Three sessions chose conservative strengths of 3–4 and learned less than the s = 0.5 session.</div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="05">Held-out results</div>
+    <h2 class="reveal">Up and to the <em>right</em></h2>
+    <p class="lead reveal">Each point is one method on the same 600 held-out episodes. Training-time continual learning trades one task for the other; editing after learning moves the update toward the corner where both are kept. Hover or tap a point.</p>
+    <div class="res">
+      <div class="panel plane reveal">
+        <canvas id="plane-cv"></canvas><div class="tip" id="tip"></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="facts">
+        <div class="panel fact reveal" style="--c:var(--green)"><div class="v">+30 to +58 <small>points</small></div><p>more old-task success for the two fixed weight programs (ALTER-R, ALTER-N) than for <b>EWC-, O-LoRA- and InfLoRA-style training</b>, without learning significantly less.</p></div>
+        <div class="panel fact reveal" style="--c:var(--gold)"><div class="v">76.5 → 9.0 <small>points lost</small></div><p>In a <b>two-task sequence</b>, editing after every task reduces forgetting on the original tasks by 88%, at a cost of 6.3 points of second-task learning.</p></div>
+        <div class="panel fact reveal" style="--c:var(--blue)"><div class="v">85–96<small>% old-task success</small></div><p>for edited updates across a second held-out set, a second LoRA seed and a second new task, where LoRA alone retains <b>19.5–34.8%</b>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLLOUTS ================= -->
+<section id="rollouts">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="06">Same episode, two adapters</div>
+    <h2 class="reveal">LoRA <em>vs.</em> edited</h2>
+    <p class="lead reveal">Held-out episodes replayed exactly as evaluated: same initial state, same noise seed, same base policy. The only difference is the factor <span class="math">A</span>.</p>
+    <div class="panel roll reveal">
+      <div class="epis" id="epis" role="tablist" aria-label="Episodes"></div>
+      <div class="vs">
+        <div class="arm" style="--c:var(--terra)"><video id="v-lora" muted playsinline preload="metadata"></video><span class="al">LoRA</span><span class="stepc" id="sc-lora"></span><div class="out" id="o-lora"></div></div>
+        <div class="arm" style="--c:var(--green)"><video id="v-edit" muted playsinline preload="metadata"></video><span class="al">Edited</span><span class="stepc" id="sc-edit2"></span><div class="out" id="o-edit"></div></div>
+      </div>
+      <div class="rollbar">
+        <div class="instr2" id="roll-instr"></div>
+        <div class="ctrl" style="margin:0"><button class="pri" id="roll-play" type="button">↺ Replay</button><button id="roll-speed" type="button">2× speed</button></div>
+      </div>
+      <p class="note" style="margin:12px 0 0">The old-task episodes were selected as cases where LoRA fails and the edited policy succeeds; the last new-task episode is one where the edited policy fails. Success rates over all 600 held-out episodes are in the plane above. Edited = adapter submitted in the s = 0.5 session.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section id="videos">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="07">Video</div>
+    <h2 class="reveal">The whole story in <em>two clips</em></h2>
+    <div class="vids">
+      <div class="panel vid reveal"><video controls preload="metadata" playsinline poster="assets/img/poster_explainer.jpg?v=4" src="assets/videos/explainer.mp4?v=3"></video><h4>Weight-space programming, start to finish</h4><p>Problem → learn → the agent reads, writes and verifies → edit → held-out results. Real rollouts, real heatmaps, captions throughout.</p></div>
+      <div class="panel vid reveal"><video controls preload="metadata" playsinline poster="assets/img/poster_compare.jpg?v=3" src="assets/videos/compare.mp4?v=3"></video><h4>LoRA vs. edited, side by side</h4><p>Five held-out episodes, each replayed with both adapters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CITE ================= -->
+<section id="cite">
+  <div class="wrap">
+    <div class="eyebrow reveal" data-n="08">Cite</div>
+    <div class="panel bib reveal"><button class="btn" id="copy" type="button">Copy</button><pre id="bibtex">@misc{li2026alter,
+  title  = {Learn, Then Edit: {LLM}-Agent Weight-Space Programming for Continual {VLA} Learning},
+  author = {Li, Zirui and Mao, Zhiqi and Wu, Dongming and Huang, Qihang and Ren, Yangang and Ma, Boyu and Liu, Ziwei and Lv, Chen},
+  year   = {2026},
+  note   = {Under review}
+}</pre></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>ALTER · Learn, Then Edit · every number on this page comes from the paper or its logged data.</span><span>Logo and icons drawn by GPT-6 Astra; all plots are code-drawn.</span></div></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
