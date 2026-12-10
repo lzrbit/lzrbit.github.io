@@ -1,7 +1,7 @@
 /* DriveSurgeon project page. Plain JS, no libraries. Data: data/{wsp,edit,forward,session,media}.json */
 (function () {
   "use strict";
-  var V = "24", C = { bg: "#081020", line: "#1E2A44", text: "#E8EDF7", mute: "#93A1BB", dim: "#5E6C88", blue: "#5B8DEF", teal: "#19C7A5", red: "#FF5D5D", amber: "#F2B24C", grey: "#A3A9B2" };
+  var V = "25", C = { bg: "#081020", line: "#1E2A44", text: "#E8EDF7", mute: "#93A1BB", dim: "#5E6C88", blue: "#5B8DEF", teal: "#19C7A5", red: "#FF5D5D", amber: "#F2B24C", grey: "#A3A9B2" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
