@@ -155,3 +155,4 @@ footer{padding:34px 0;color:var(--dim);font-size:13px;border-top:1px solid var(-
 .flowFig{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line)}.flowInner{position:relative;line-height:0;width:100%}.flowInner img.ly{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(7px) scale(.995);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.flowInner img.ly.on{opacity:1;transform:none}.flowInner img.ly.now{transition:none}
 @media (max-width:900px){.flowSteps{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.flowInner img.ly{transition:none;transform:none}}
+.vcard.promo{max-width:1040px;margin:0 auto;border-color:rgba(25,199,165,.35)}.vcard.promo video{aspect-ratio:16/9;object-fit:contain}

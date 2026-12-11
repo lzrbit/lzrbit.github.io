@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:02.476
+A car cuts in and brakes hard.
+
+2
+00:00:02.506 --> 00:00:05.069
+The driving policy does not stop in time.
+
+3
+00:00:07.500 --> 00:00:08.687
+DriveSurgeon.
+
+4
+00:00:08.717 --> 00:00:14.095
+LLM agents repair autonomous driving policies by editing their weights directly.
+
+5
+00:00:15.345 --> 00:00:18.143
+The usual fix is fine-tuning on demonstrations.
+
+6
+00:00:18.173 --> 00:00:21.601
+It needs expert actions exactly where the policy fails.
+
+7
+00:00:21.631 --> 00:00:23.566
+And it can erode what already worked.
+
+8
+00:00:24.416 --> 00:00:31.538
+Instead, an LLM agent reads the frozen network's weights like a program, and writes new values in closed form.
+
+9
+00:00:31.568 --> 00:00:32.751
+No gradients.
+
+10
+00:00:32.781 --> 00:00:34.210
+No expert labels.
+
+11
+00:00:35.210 --> 00:00:37.668
+The agent works in a sandbox with no network.
+
+12
+00:00:37.698 --> 00:00:43.658
+A broker outside runs every closed-loop rollout, enforces the budget, and keeps a hash-chained ledger.
+
+13
+00:00:45.510 --> 00:00:50.491
+In CARLA, the agent scans the 256 hidden units of the speed head.
+
+14
+00:00:50.521 --> 00:00:51.933
+Sixteen never fire.
+
+15
+00:00:51.963 --> 00:00:53.939
+It picks one of them: unit 5.
+
+16
+00:00:54.889 --> 00:00:59.716
+It turns that silent unit into a detector of a car cutting in, and wires it to the brake.
+
+17
+00:00:59.746 --> 00:01:03.567
+265 of 69 million weights change.
+
+18
+00:01:04.517 --> 00:01:05.875
+Seven candidates.
+
+19
+00:01:05.905 --> 00:01:10.102
+Each faces a hidden regression test, and five are driven in closed loop.
+
+20
+00:01:10.132 --> 00:01:14.780
+The agent submits once, and a gate decides whether the edit replaces the policy.
+
+21
+00:01:15.830 --> 00:01:21.294
+On a route in a town it never drove, the edited unit fires about two seconds before the cut-in.
+
+22
+00:01:21.324 --> 00:01:23.186
+The original policy collides.
+
+23
+00:01:23.216 --> 00:01:25.521
+The edited policy is already standing.
+
+24
+00:01:26.571 --> 00:01:33.912
+In two unseen towns, strict success on cut-in routes rises from 25% to 83%, with no route broken.
+
+25
+00:01:33.942 --> 00:01:37.167
+Ordinary driving shows no reproducible regression.
+
+26
+00:01:38.217 --> 00:01:43.015
+In MetaDrive, all 18 sessions improve a policy under localization drift.
+
+27
+00:01:43.045 --> 00:01:46.820
+With retention checks, clean success stays near 99%.
+
+28
+00:01:47.820 --> 00:01:48.578
+Read.
+
+29
+00:01:48.608 --> 00:01:49.363
+Write.
+
+30
+00:01:49.393 --> 00:01:50.332
+Verify.
+
+31
+00:01:52.270 --> 00:01:55.423
+DriveSurgeon. Code, data and videos are online.

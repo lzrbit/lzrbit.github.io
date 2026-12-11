@@ -9,7 +9,7 @@
 <meta property="og:description" content="An LLM agent edits 265 weights of a frozen driving policy: cut-in success in unseen towns rises from 3/12 to 10/12, with no reproducible regression on 141 ordinary routes.">
 <meta property="og:image" content="assets/img/teaser.png">
 <link rel="icon" type="image/png" href="assets/img/logo.png">
-<link rel="stylesheet" href="assets/css/style.css?v=27">
+<link rel="stylesheet" href="assets/css/style.css?v=28">
 </head>
 <body>
 
@@ -17,6 +17,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>DriveSurgeon</span></a>
     <ul>
+      <li><a href="#video">Overview</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#neuron">The neuron</a></li>
       <li><a href="#replay">Session</a></li>
@@ -53,6 +54,7 @@
       <span class="btn soon" title="Available once the paper is public">Paper <i>soon</i></span>
       <a class="btn" href="https://github.com/lzrbit/DriveSurgeon" target="_blank" rel="noopener">Code</a>
       <a class="btn" href="https://huggingface.co/datasets/lzrbit/DriveSurgeon" target="_blank" rel="noopener">Data</a>
+      <a class="btn" href="#video">Overview video</a>
       <a class="btn" href="#process">See the process</a>
       <a class="btn" href="#gallery">Videos</a>
     </div>
@@ -83,6 +85,21 @@
       <div class="bignum"><div class="v"><span class="count blue" data-to="18">18</span><small>/18</small></div>
         <div class="l">MetaDrive sessions that significantly improve a policy under localization drift</div></div>
     </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section id="video" class="dark2">
+  <div class="wrap">
+    <div class="kicker">Overview video</div>
+    <h2>DriveSurgeon in two minutes</h2>
+    <div class="vcard promo">
+      <video controls playsinline preload="metadata" poster="assets/videos/DriveSurgeon_promo.jpg" aria-label="DriveSurgeon overview video, two minutes, with voice-over">
+        <source src="assets/videos/DriveSurgeon_promo.mp4" type="video/mp4">
+        <track kind="captions" src="assets/videos/DriveSurgeon_promo.vtt" srclang="en" label="English">
+      </video>
+    </div>
+    <p class="note center">With voice-over. English captions can be turned on in the player.</p>
   </div>
 </section>
 
