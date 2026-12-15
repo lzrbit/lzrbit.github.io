@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.550 --> 00:03.333
+Robots now plan and act with world models.
+
+00:03.323 --> 00:08.380
+From 222 papers in 2023 to over 3,000 this year.
+
+00:08.979 --> 00:11.535
+But the environment can adapt to the robot, too.
+
+00:11.525 --> 00:19.353
+With fixtures placed by a learned loop, a robot arm succeeds in 14 of 15 real trials. Trained without them: none.
+
+00:19.343 --> 00:21.980
+Part of the credit belongs to the environment.
+
+00:22.980 --> 00:25.361
+World Models Across the Embodied Loop.
+
+00:27.880 --> 00:29.862
+One loop, two decision-makers.
+
+00:29.852 --> 00:36.340
+A world model can sit inside the robot, in place of the world, or with an environment that adapts to this robot.
+
+00:36.990 --> 00:39.922
+There, the world asks four questions about the robot.
+
+00:41.990 --> 00:47.161
+Yet none of 28 world model surveys gives it a dedicated embodied section.
+
+00:48.011 --> 00:53.628
+Environments still rarely use learned world models to predict the robot or preview changes.
+
+00:54.578 --> 00:59.149
+Our protocol asks of every gain: did the robot improve, or did its world?
+
+01:00.349 --> 01:02.658
+We also built an interactive website.
+
+01:03.149 --> 01:04.787
+Walk through the assignment rule.
+
+01:07.449 --> 01:09.401
+Open any cell of the evidence map.
+
+01:10.949 --> 01:13.036
+Search every work the survey cites.
+
+01:14.649 --> 01:17.102
+Explore the survey on our project page.

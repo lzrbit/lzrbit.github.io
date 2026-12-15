@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00.700 --> 00:05.634
+Fine-tune a robot policy on one new task, and it forgets what it already knew.
+
+00:05.704 --> 00:10.575
+Old-task success falls from 97.5% to 26.0%.
+
+00:12.025 --> 00:13.586
+Learn, then edit.
+
+00:13.656 --> 00:17.472
+Meet ALTER: Agent-Led Tuning-free Editing for Robots.
+
+00:19.325 --> 00:23.483
+Each new task keeps a familiar instruction, but swaps the objects.
+
+00:23.553 --> 00:30.796
+The base policy, π0.5, masters the old layout but solves the new one only one time in five.
+
+00:31.446 --> 00:33.553
+Gradient LoRA learns the new task.
+
+00:33.623 --> 00:38.509
+But the same update also fires on old inputs, and the old skills are erased.
+
+00:39.159 --> 00:41.413
+Then an LLM agent takes over.
+
+00:41.483 --> 00:46.679
+For every layer, it reads which inputs the new task uses, and which the old tasks use.
+
+00:47.229 --> 00:51.500
+Instead of more gradient steps, it writes a short, closed-form program:
+
+00:51.570 --> 00:53.227
+one linear solve per layer.
+
+00:55.229 --> 01:00.850
+Directions the new task needs are kept. Directions the old tasks rely on are squeezed.
+
+01:02.729 --> 01:09.301
+It tests the edit on a fixed budget of practice rollouts, picks the strength, and submits a verified program.
+
+01:09.371 --> 01:13.258
+Each agent session takes under an hour, with no gradient steps.
+
+01:13.908 --> 01:20.581
+Deployed like any LoRA, on held-out episodes it never saw, the old skills are back, and the new skill stays.
+
+01:21.531 --> 01:25.756
+Same episodes, same seeds. Only the edited weights differ.
+
+01:28.931 --> 01:34.998
+In four independent agent sessions, editing removes 88–94% of the forgetting.
+
+01:35.648 --> 01:47.707
+Fixed editing programs keep 30–58 points more old-task success than EWC-, O-LoRA- and InfLoRA-style training, with no significant loss on the new task.
+
+01:48.757 --> 01:52.402
+Learn with gradients. Then edit the weights with a program.
+
+01:52.472 --> 01:55.909
+Code, data and the interactive website are online.

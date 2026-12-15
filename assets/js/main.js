@@ -1,160 +1,107 @@
-/**
-* Template Name: iPortfolio - v1.1.0
-* Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-!(function($) {
+/* Homepage behaviour: mobile menu, section highlighting in the sidebar,
+   the news toggle and the back-to-top button. The hero's typed line and the
+   eased scrolling are the original effects (typed.js, jQuery easing, AOS). */
+(function () {
   "use strict";
 
-  // Hero typed
-  var typed_strings = $(".typed").data('typed-items');
-  typed_strings = typed_strings.split(',')
-  new Typed('.typed', {
-    strings: typed_strings,
-    loop: true,
-    typeSpeed: 100,
-    backSpeed: 50,
-    backDelay: 2000
-  });
-
-  // Smooth scroll for the navigation menu and links with .scrollto classes
-  $(document).on('click', '.nav-menu a, .scrollto', function(e) {
-    if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-      e.preventDefault();
-      var target = $(this.hash);
-      if (target.length) {
-
-        var scrollto = target.offset().top;
-
-        $('html, body').animate({
-          scrollTop: scrollto
-        }, 1500, 'easeInOutExpo');
-
-        if ($(this).parents('.nav-menu, .mobile-nav').length) {
-          $('.nav-menu .active, .mobile-nav .active').removeClass('active');
-          $(this).closest('li').addClass('active');
-        }
-
-        if ($('body').hasClass('mobile-nav-active')) {
-          $('body').removeClass('mobile-nav-active');
-          $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-        }
-        return false;
-      }
-    }
-  });
-
-  $(document).on('click', '.mobile-nav-toggle', function(e) {
-    $('body').toggleClass('mobile-nav-active');
-    $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-  });
-
-  $(document).click(function(e) {
-    var container = $(".mobile-nav-toggle");
-    if (!container.is(e.target) && container.has(e.target).length === 0) {
-      if ($('body').hasClass('mobile-nav-active')) {
-        $('body').removeClass('mobile-nav-active');
-        $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-      }
-    }
-  });
-
-  // Navigation active state on scroll
-  var nav_sections = $('section');
-  var main_nav = $('.nav-menu, #mobile-nav');
-
-  $(window).on('scroll', function() {
-    var cur_pos = $(this).scrollTop() + 10;
-
-    nav_sections.each(function() {
-      var top = $(this).offset().top,
-        bottom = top + $(this).outerHeight();
-
-      if (cur_pos >= top && cur_pos <= bottom) {
-        if (cur_pos <= bottom) {
-          main_nav.find('li').removeClass('active');
-        }
-        main_nav.find('a[href="#' + $(this).attr('id') + '"]').parent('li').addClass('active');
-      }
+  // Hero: typed line.
+  var typedEl = document.querySelector(".typed");
+  if (typedEl && window.Typed) {
+    new Typed(".typed", {
+      strings: typedEl.getAttribute("data-typed-items").split(","),
+      loop: true,
+      typeSpeed: 100,
+      backSpeed: 50,
+      backDelay: 2000
     });
-  });
+  }
 
-  // Back to top button
-  $(window).scroll(function() {
-    if ($(this).scrollTop() > 100) {
-      $('.back-to-top').fadeIn('slow');
+  // Eased scrolling for the sidebar menu and the back-to-top button.
+  function scrollToTarget(hash) {
+    var target = document.querySelector(hash);
+    if (!target) return false;
+    var top = target.getBoundingClientRect().top + window.pageYOffset;
+    if (window.jQuery && jQuery.easing && jQuery.easing.easeInOutExpo) {
+      jQuery("html, body").stop().animate({ scrollTop: top }, 1500, "easeInOutExpo");
     } else {
-      $('.back-to-top').fadeOut('slow');
+      window.scrollTo(0, top);
     }
-  });
+    return true;
+  }
 
-  $('.back-to-top').click(function() {
-    $('html, body').animate({
-      scrollTop: 0
-    }, 1500, 'easeInOutExpo');
-    return false;
-  });
-
-  // jQuery counterUp
-  $('[data-toggle="counter-up"]').counterUp({
-    delay: 10,
-    time: 1000
-  });
-
-  // Skills section
-  $('.skills-content').waypoint(function() {
-    $('.progress .progress-bar').each(function() {
-      $(this).css("width", $(this).attr("aria-valuenow") + '%');
-    });
-  }, {
-    offset: '80%'
-  });
-
-  // Porfolio isotope and filter
-  $(window).on('load', function() {
-    var portfolioIsotope = $('.portfolio-container').isotope({
-      itemSelector: '.portfolio-item',
-      layoutMode: 'fitRows'
-    });
-
-    $('#portfolio-flters li').on('click', function() {
-      $("#portfolio-flters li").removeClass('filter-active');
-      $(this).addClass('filter-active');
-
-      portfolioIsotope.isotope({
-        filter: $(this).data('filter')
-      });
-    });
-
-    // Initiate venobox (lightbox feature used in portofilo)
-    $(document).ready(function() {
-      $('.venobox').venobox();
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-menu a, .back-to-top, .profile .name a"), function (link) {
+    link.addEventListener("click", function (event) {
+      if (scrollToTarget(link.getAttribute("href"))) event.preventDefault();
     });
   });
 
-  // Testimonials carousel (uses the Owl Carousel library)
-  $(".testimonials-carousel").owlCarousel({
-    autoplay: true,
-    dots: true,
-    loop: true,
-    responsive: {
-      0: {
-        items: 1
-      },
-      768: {
-        items: 2
-      },
-      900: {
-        items: 3
-      }
-    }
+  if (window.AOS) {
+    AOS.init({ duration: 1000, easing: "ease-in-out-back" });
+  }
+
+  var body = document.body;
+  var toggle = document.querySelector(".mobile-nav-toggle");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-menu a"));
+
+  function setMenu(open) {
+    body.classList.toggle("mobile-nav-active", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close the menu" : "Open the menu");
+    toggle.querySelector("i").className = open ? "bx bx-x" : "bx bx-menu";
+  }
+
+  toggle.addEventListener("click", function () {
+    setMenu(!body.classList.contains("mobile-nav-active"));
   });
 
-  // Initi AOS
-  AOS.init({
-    duration: 1000,
-    easing: "ease-in-out-back"
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
   });
 
-})(jQuery);
+  document.addEventListener("click", function (event) {
+    if (!body.classList.contains("mobile-nav-active")) return;
+    if (event.target.closest("#header") || event.target.closest(".mobile-nav-toggle")) return;
+    setMenu(false);
+  });
+
+  // Highlight the section being read.
+  var sections = navLinks
+    .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+    .filter(Boolean);
+  var backToTop = document.querySelector(".back-to-top");
+
+  function onScroll() {
+    var position = window.scrollY + window.innerHeight * 0.3;
+    var current = sections[0];
+    sections.forEach(function (section) {
+      if (section.offsetTop <= position) current = section;
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle("active", link.getAttribute("href") === "#" + current.id);
+    });
+    backToTop.classList.toggle("show", window.scrollY > 100);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  // News: show the latest items first, the rest on request.
+  var newsList = document.getElementById("news-list");
+  var newsToggle = document.getElementById("news-toggle");
+  if (newsList && newsToggle) {
+    newsToggle.addEventListener("click", function () {
+      var collapsed = newsList.classList.toggle("collapsed");
+      newsToggle.setAttribute("aria-expanded", String(!collapsed));
+      newsToggle.textContent = collapsed ? "Show earlier news" : "Show fewer";
+    });
+  }
+
+  // Only one highlight video plays at a time.
+  var videos = Array.prototype.slice.call(document.querySelectorAll(".highlight video"));
+  videos.forEach(function (video) {
+    video.addEventListener("play", function () {
+      videos.forEach(function (other) { if (other !== video) other.pause(); });
+    });
+  });
+})();
