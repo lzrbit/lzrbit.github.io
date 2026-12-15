@@ -104,13 +104,4 @@
       videos.forEach(function (other) { if (other !== video) other.pause(); });
     });
   });
-  // Visitor globe (MapMyVisitors): loaded only when a token is set on #visitors.
-  var visitors = document.getElementById("visitors");
-  if (visitors && visitors.getAttribute("data-token")) {
-    visitors.hidden = false;
-    var globe = document.createElement("script");
-    globe.id = "mmvst_globe";
-    globe.src = "https://mapmyvisitors.com/globe.js?d=" + encodeURIComponent(visitors.getAttribute("data-token"));
-    document.getElementById("visitor-globe").appendChild(globe);
-  }
 })();

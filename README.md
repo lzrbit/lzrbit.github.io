@@ -46,7 +46,5 @@ Then open <http://localhost:8765>.
 
 ## Visitor globe
 
-The footer has a hidden slot for the MapMyVisitors rotating globe. To switch it on,
-register `https://lzrbit.github.io` at mapmyvisitors.com, choose the Globe widget, and
-paste the token (the string after `globe.js?d=`) into the `data-token` attribute of
-`#visitors` in `index.html`.
+The rotating globe in the footer is the MapMyVisitors widget. Its script tag is in
+`index.html` inside `#visitors`; remove that block to take the globe off the page.
