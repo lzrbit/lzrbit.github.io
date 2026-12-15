@@ -104,4 +104,34 @@
       videos.forEach(function (other) { if (other !== video) other.pause(); });
     });
   });
+  // Stats: count up from zero when the row scrolls into view.
+  var counters = Array.prototype.slice.call(document.querySelectorAll(".stat b[data-count]"));
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function runCounter(node) {
+    var target = parseFloat(node.getAttribute("data-count"));
+    var prefix = node.getAttribute("data-prefix") || "";
+    var suffix = node.getAttribute("data-suffix") || "";
+    var duration = 1400;
+    var start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = prefix + Math.round(target * eased) + suffix;
+      if (t < 1) window.requestAnimationFrame(frame);
+    }
+    node.textContent = prefix + "0" + suffix;
+    window.requestAnimationFrame(frame);
+  }
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          counterObserver.unobserve(entry.target);
+          runCounter(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (node) { counterObserver.observe(node); });
+  }
 })();
