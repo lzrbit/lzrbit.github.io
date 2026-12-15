@@ -467,10 +467,7 @@ a.chip:hover {
   justify-items: center;
   gap: 24px 20px;
   margin: 34px 0 0;
-  padding: 20px 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
+  padding: 0;
 }
 
 .affiliations a {
@@ -1236,7 +1233,6 @@ td .note {
 
   .affiliations {
     grid-template-columns: repeat(2, 1fr);
-    padding: 18px;
   }
 
   .affiliations img {
