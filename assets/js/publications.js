@@ -7,6 +7,7 @@
  *   year     the year heading it is listed under
  *   title    paper title
  *   authors  full names, in order; "et al." as the last item if the list is not public yet
+ *   highlight  true to mark the entry with a red [Highlight] label, as in the CV
  *   cofirst  how many leading authors contributed equally (omit when I am the sole first author)
  *   venue    what is shown under the authors (HTML allowed; journal names in <em>)
  *   links    [[label, url], ...]
@@ -186,7 +187,7 @@
       bib: { type: "article", fields: { journal: T_ITS } }
     },
     {
-      key: "li2026proactive", area: "av", type: "review", year: 2026,
+      key: "li2026proactive", highlight: true, area: "av", type: "review", year: 2026,
       title: "Proactive Behaviour Planning through Interactive World Model for Safe Mobility with Mixed Autonomy",
       authors: ["Zirui Li", "et al."],
       venue: "Under second-round review at <em>Nature Communications</em>",
@@ -194,7 +195,7 @@
       bib: { type: "unpublished", fields: { note: "Manuscript under review" } }
     },
     {
-      key: "he2026reading", area: "av", type: "review", year: 2026, cofirst: 2,
+      key: "he2026reading", highlight: true, area: "av", type: "review", year: 2026, cofirst: 2,
       title: "Reading Minds on the Road: Decoding Perceived Risk in Automated Vehicles through 140K Ratings",
       authors: ["Xiaolin He", "Zirui Li", "Xinwei Wang", "Riender Happee", "Meng Wang"],
       venue: "arXiv:2508.19121 · under review at <em>Nature Communications</em>",
@@ -202,7 +203,7 @@
       bib: { type: "article", fields: { journal: "arXiv preprint arXiv:2508.19121" } }
     },
     {
-      key: "li2026cls", area: "av", type: "review", year: 2026,
+      key: "li2026cls", highlight: true, area: "av", type: "review", year: 2026,
       title: "Complementary Learning System Empowers Online Continual Learning of Vehicle Motion Forecasting in Smart Cities",
       authors: ["Zirui Li", "Yunlong Lin", "Guodong Du", "Xiaocong Zhao", "Cheng Gong", "Chen Lv", "Chao Lu", "Jianwei Gong"],
       venue: "arXiv:2508.19597 · under review at <em>Communications Engineering</em>",
@@ -234,7 +235,7 @@
       bib: { type: "article", fields: { journal: "arXiv preprint arXiv:2610.41330" } }
     },
     {
-      key: "li2026shared", area: "av", type: "review", year: 2026,
+      key: "li2026shared", highlight: true, area: "av", type: "review", year: 2026,
       title: "Shared Risk Patterns and Divergent Trust in Automated Driving: A Systematic Analysis of 179K Ratings across 29 Countries",
       authors: ["Zirui Li", "et al."],
       venue: "Under review at <em>Nature Human Behaviour</em>",
@@ -242,7 +243,7 @@
       bib: { type: "unpublished", fields: { note: "Manuscript under review" } }
     },
     {
-      key: "li2026lifelong", area: "av", type: "book", year: 2026,
+      key: "li2026lifelong", highlight: true, area: "av", type: "book", year: 2026,
       title: "Lifelong Learning for Automated Vehicle Driving Behavior: Transfer Learning, Continual Adaptation, and Safe Deployment",
       authors: ["Zirui Li", "et al."],
       venue: "Monograph · <em>CRC Press</em>, in press, 2026",
@@ -250,7 +251,7 @@
       bib: { type: "book", fields: { publisher: "CRC Press", note: "In press" } }
     },
     {
-      key: "li2026scene", area: "av", type: "book", year: 2026,
+      key: "li2026scene", highlight: true, area: "av", type: "book", year: 2026,
       title: "Intelligent Vehicle Scene Understanding and Motion Planning Technology",
       authors: ["Zirui Li"],
       venue: "Monograph, in Chinese · <em>China Machine Press</em>, in press, 2026 · SAE China Monograph Publishing Fund",
@@ -274,7 +275,7 @@
       bib: { type: "article", fields: { journal: "arXiv preprint arXiv:2410.14742" } }
     },
     {
-      key: "li2026rebound", area: "mobility", type: "review", year: 2026, cofirst: 2,
+      key: "li2026rebound", highlight: true, area: "mobility", type: "review", year: 2026, cofirst: 2,
       title: "A Safety Rebound Effect: Autonomous Vehicles May Increase Local Traffic Conflict Risk",
       authors: ["M. Li", "Zirui Li", "et al."],
       venue: "Under review at <em>Nature Communications</em>",
@@ -491,7 +492,13 @@
   function renderPub(pub) {
     var item = el("article", "pub");
     item.dataset.area = pub.area;
-    item.appendChild(el("div", "pub-title", pub.title));
+    var title = el("div", "pub-title");
+    if (pub.highlight) {
+      title.appendChild(el("span", "hl", "[Highlight]"));
+      title.appendChild(document.createTextNode(" "));
+    }
+    title.appendChild(document.createTextNode(pub.title));
+    item.appendChild(title);
     item.appendChild(renderAuthors(pub));
 
     var venue = el("div", "pub-venue");

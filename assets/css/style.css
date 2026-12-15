@@ -16,6 +16,7 @@
   --accent-strong: #06433e;
   --accent-soft: #d9eeea;
   --warm: #9c3f18;
+  --hl: #d40f0f;
   --warm-soft: #fbeee6;
   --line: #c9d4de;
   --soft: #eef3f7;
@@ -1295,4 +1296,11 @@ td .note {
 
 .stat b {
   font-variant-numeric: tabular-nums;
+}
+
+/* Red [Highlight] label, as in the CV */
+.hl {
+  color: var(--hl);
+  font-weight: 700;
+  white-space: nowrap;
 }
