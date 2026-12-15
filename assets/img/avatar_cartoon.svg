@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Cartoon portrait of Zirui Li">
+  <rect width="400" height="400" fill="#eadfce"/>
+
+  <!-- neck -->
+  <path d="M168 250 H232 V318 Q200 345 168 318 Z" fill="#f3c6ad" stroke="#8a5646" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M168 268 Q200 296 232 268 V258 H168 Z" fill="#e3a98f"/>
+
+  <!-- shirt -->
+  <path d="M52 400 C54 336 104 310 166 300 L200 338 L234 300 C296 310 346 336 348 400 Z" fill="#232836" stroke="#12151d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M166 300 L146 322 L186 350 L200 338 Z" fill="#30374a" stroke="#12151d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M234 300 L254 322 L214 350 L200 338 Z" fill="#30374a" stroke="#12151d" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="200" cy="366" r="4" fill="#12151d"/>
+  <circle cx="200" cy="390" r="4" fill="#12151d"/>
+
+  <!-- ears -->
+  <ellipse cx="121" cy="190" rx="15" ry="22" fill="#f6cfb8" stroke="#8a5646" stroke-width="2.5"/>
+  <ellipse cx="279" cy="190" rx="15" ry="22" fill="#f6cfb8" stroke="#8a5646" stroke-width="2.5"/>
+  <path d="M117 182 Q124 190 118 200" fill="none" stroke="#d9987f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M283 182 Q276 190 282 200" fill="none" stroke="#d9987f" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- head -->
+  <path d="M124 170 C124 108 160 84 200 84 C240 84 276 108 276 170 C276 236 246 278 200 278 C154 278 124 236 124 170 Z" fill="#f8d5c0" stroke="#8a5646" stroke-width="2.5"/>
+
+  <!-- hair: short, with a straight fringe -->
+  <path d="M117 178 C104 104 148 58 204 58 C262 58 296 104 283 178 C280 154 272 138 263 129 C252 138 240 137 232 130 C224 139 210 139 202 131 C194 140 180 140 172 132 C164 140 150 139 141 130 C129 140 121 156 117 178 Z" fill="#1d1d24" stroke="#0e0e13" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M150 84 Q176 66 206 68" fill="none" stroke="#3a3a46" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- eyebrows -->
+  <path d="M146 158 Q164 149 184 156" fill="none" stroke="#1d1d24" stroke-width="7" stroke-linecap="round"/>
+  <path d="M216 156 Q236 149 254 158" fill="none" stroke="#1d1d24" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <circle cx="166" cy="190" r="16" fill="#fff" stroke="#8a5646" stroke-width="1.5"/>
+  <circle cx="234" cy="190" r="16" fill="#fff" stroke="#8a5646" stroke-width="1.5"/>
+  <circle cx="167" cy="191" r="10.5" fill="#3b2a22"/>
+  <circle cx="233" cy="191" r="10.5" fill="#3b2a22"/>
+  <circle cx="170.500" cy="187" r="3.800" fill="#fff"/>
+  <circle cx="236.500" cy="187" r="3.800" fill="#fff"/>
+
+  <!-- half-rim glasses -->
+  <path d="M140 172 Q140 212 166 212 Q192 212 192 172" fill="none" stroke="#6b7280" stroke-width="2"/>
+  <path d="M208 172 Q208 212 234 212 Q260 212 260 172" fill="none" stroke="#6b7280" stroke-width="2"/>
+  <path d="M138 171 H194" stroke="#1d1d24" stroke-width="5.500" stroke-linecap="round"/>
+  <path d="M206 171 H262" stroke="#1d1d24" stroke-width="5.500" stroke-linecap="round"/>
+  <path d="M194 173 Q200 168 206 173" fill="none" stroke="#1d1d24" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M138 171 L123 177" stroke="#1d1d24" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M262 171 L277 177" stroke="#1d1d24" stroke-width="3.500" stroke-linecap="round"/>
+
+  <!-- blush, nose, smile -->
+  <ellipse cx="148" cy="224" rx="17" ry="10" fill="#f29c94" opacity="0.45"/>
+  <ellipse cx="252" cy="224" rx="17" ry="10" fill="#f29c94" opacity="0.45"/>
+  <path d="M197 204 Q191 220 200 222 Q207 222 207 216" fill="#f1b3a0" stroke="#c98570" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M178 242 Q200 258 224 240" fill="none" stroke="#7a3b34" stroke-width="3.500" stroke-linecap="round"/>
+</svg>
