@@ -44,7 +44,7 @@ Then open <http://localhost:8765>.
 - **Link a co-author**: add their name and homepage to `PEOPLE` in the same file.
 - **Add news**: add an `<li>` at the top of the list in the News section of `index.html`.
 
-## Visitor globe
+## Visitor map
 
-The rotating globe in the footer is the MapMyVisitors widget. Its script tag is in
-`index.html` inside `#visitors`; remove that block to take the globe off the page.
+The visitor map in the footer is the MapMyVisitors widget. Its script tag is in
+`index.html` inside `#visitors`; remove that block to take the map off the page.

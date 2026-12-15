@@ -506,7 +506,8 @@ a.chip:hover {
 .visitors .globe {
   display: flex;
   justify-content: center;
-  width: 220px;
+  width: 100%;
+  max-width: 380px;
   margin: 0 auto;
 }
 
