@@ -104,13 +104,13 @@
       videos.forEach(function (other) { if (other !== video) other.pause(); });
     });
   });
-  // Visitor globe (ClustrMaps): loaded only when a token is set on #visitors.
+  // Visitor globe (MapMyVisitors): loaded only when a token is set on #visitors.
   var visitors = document.getElementById("visitors");
   if (visitors && visitors.getAttribute("data-token")) {
     visitors.hidden = false;
     var globe = document.createElement("script");
-    globe.id = "clstr_globe";
-    globe.src = "https://clustrmaps.com/globe.js?d=" + encodeURIComponent(visitors.getAttribute("data-token"));
+    globe.id = "mmvst_globe";
+    globe.src = "https://mapmyvisitors.com/globe.js?d=" + encodeURIComponent(visitors.getAttribute("data-token"));
     document.getElementById("visitor-globe").appendChild(globe);
   }
 })();
