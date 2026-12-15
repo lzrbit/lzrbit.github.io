@@ -9,19 +9,19 @@
    ========================================================================== */
 
 :root {
-  --ink: #12263a;
-  --text: #33424f;
-  --muted: #64748b;
-  --accent: #0f766e;
-  --accent-strong: #0b5a54;
-  --accent-soft: #e6f2f0;
-  --warm: #b4532a;
+  --ink: #0a1a2b;
+  --text: #1d2935;
+  --muted: #475467;
+  --accent: #0a5f58;
+  --accent-strong: #06433e;
+  --accent-soft: #d9eeea;
+  --warm: #9c3f18;
   --warm-soft: #fbeee6;
-  --line: #e1e8ed;
-  --soft: #f5f8fa;
+  --line: #c9d4de;
+  --soft: #eef3f7;
   --white: #ffffff;
   --side: #0e1f30;
-  --side-text: #a9b8c6;
+  --side-text: #cdd8e2;
   --side-width: 280px;
   --radius: 10px;
   --font: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
@@ -192,7 +192,7 @@ strong, b {
 
 .nav-menu a i {
   font-size: 19px;
-  color: #6f8499;
+  color: #93a8bb;
   transition: color 0.2s;
 }
 
@@ -460,6 +460,59 @@ a.chip:hover {
   text-decoration: none;
 }
 
+.affiliations {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 24px 20px;
+  margin: 34px 0 0;
+  padding: 20px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.affiliations a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+}
+
+.affiliations img {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+}
+
+.affiliations img.short {
+  height: 26px;
+}
+
+.affiliations img.tall {
+  height: 58px;
+}
+
+.visitors {
+  margin-bottom: 14px;
+}
+
+.visitors p {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.visitors .globe {
+  display: flex;
+  justify-content: center;
+  width: 220px;
+  margin: 0 auto;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -488,7 +541,7 @@ a.chip:hover {
 
 .interests {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
@@ -509,11 +562,6 @@ a.chip:hover {
   margin: 0;
   font-size: 15px;
   color: var(--text);
-}
-
-.interest.wide {
-  grid-column: 1 / -1;
-  border-left-color: #9db3c4;
 }
 
 /* --------------------------------------------------------------------------
@@ -649,7 +697,7 @@ a.chip:hover {
   align-items: center;
   gap: 5px;
   padding: 3px 11px;
-  border: 1px solid #c9d6de;
+  border: 1px solid #9fb0bf;
   border-radius: 6px;
   background: var(--white);
   font: inherit;
@@ -701,7 +749,7 @@ a.chip:hover {
 
 .pub-filter {
   padding: 7px 16px;
-  border: 1px solid #c9d6de;
+  border: 1px solid #9fb0bf;
   border-radius: 999px;
   background: var(--white);
   font: inherit;
@@ -778,7 +826,7 @@ a.chip:hover {
 .pub-authors a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: #b7c6d1;
+  text-decoration-color: #7f93a4;
   text-decoration-thickness: 1px;
 }
 
@@ -1184,6 +1232,15 @@ td .note {
 
   .stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .affiliations {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 18px;
+  }
+
+  .affiliations img {
+    height: 38px;
   }
 
   .interests,

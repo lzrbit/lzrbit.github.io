@@ -47,7 +47,7 @@
       <a href="#about"><i class="bx bx-user"></i><span>About</span></a>
       <a href="#news"><i class="bx bx-news"></i><span>News</span></a>
       <a href="#highlights"><i class="bx bx-play-circle"></i><span>Highlights</span></a>
-      <a href="#publications"><i class="bx bx-book-open"></i><span>Publications</span></a>
+      <a href="#publications"><i class="bx bx-book-open"></i><span>Selected Publications</span></a>
       <a href="#experience"><i class="bx bx-briefcase"></i><span>Experience</span></a>
       <a href="#awards"><i class="bx bx-award"></i><span>Fellowships &amp; Awards</span></a>
       <a href="#talks"><i class="bx bx-microphone"></i><span>Talks &amp; Teaching</span></a>
@@ -77,7 +77,7 @@
               <li>Marie Skłodowska-Curie Actions (MSCA) Fellow <span>· EPFL</span></li>
               <li>DAAD AI Net Fellow</li>
             </ul>
-            <p class="lead">I build robots and autonomous systems that keep learning after they are deployed: they interact safely, pick up new skills without forgetting old ones, and share what they learn with other agents.</p>
+            <p class="lead">I work on embodied AI: robots and autonomous systems that keep learning after they are deployed. They interact safely, pick up new skills without forgetting old ones, and share what they learn with other agents.</p>
             <p>I am an AI-for-X Fellow in the <a href="https://lvchen.wixsite.com/automan" target="_blank" rel="noopener">AutoMan Lab</a> at Nanyang Technological University, working with Prof. <a href="https://scholar.google.com/citations?user=UKVs2CEAAAAJ&hl=en" target="_blank" rel="noopener">Chen Lv</a> and Prof. <a href="https://liuziwei7.github.io/" target="_blank" rel="noopener">Ziwei Liu</a>, and an incoming MSCA Postdoctoral Fellow at EPFL, hosted by Prof. <a href="https://people.epfl.ch/andrea.cavallaro?lang=en" target="_blank" rel="noopener">Andrea Cavallaro</a>. I received my Ph.D. from Beijing Institute of Technology under Prof. <a href="https://me.bit.edu.cn/szdw/jsml/jlgcx/qjyjs/bssds2/f767fddeb7864d2b979b14a644e17a4d.htm" target="_blank" rel="noopener">Jianwei Gong</a>, and was a visiting researcher at TU Delft and TU Dresden from 2021 to 2024 with Prof. <a href="https://tu-dresden.de/bu/verkehr/vis/vpa/die-professur/head-of-chair" target="_blank" rel="noopener">Meng Wang</a> and Dr. <a href="https://www.tudelft.nl/citg/over-faculteit/afdelingen/transport-planning/staff/persoonlijke-paginas/knoop-vl" target="_blank" rel="noopener">Victor Knoop</a>.</p>
             <div class="contact">
               <a class="chip" href="mailto:zirui.li@ntu.edu.sg"><i class="bx bx-envelope"></i>zirui.li@ntu.edu.sg</a>
@@ -93,6 +93,17 @@
           </figure>
         </div>
 
+        <div class="affiliations" aria-label="Affiliations and funders">
+          <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener"><img src="assets/img/logos/ntu.png" alt="Nanyang Technological University"></a>
+          <a href="https://www.epfl.ch/" target="_blank" rel="noopener"><img src="assets/img/logos/epfl.png" alt="EPFL" class="short"></a>
+          <a href="https://www.tudelft.nl/" target="_blank" rel="noopener"><img src="assets/img/logos/tudelft.svg" alt="TU Delft"></a>
+          <a href="https://lvchen.wixsite.com/automan" target="_blank" rel="noopener"><img src="assets/img/logos/automan.png" alt="AutoMan Lab" class="short"></a>
+          <a href="https://www.mmlab-ntu.com/" target="_blank" rel="noopener"><img src="assets/img/logos/mmlab_ntu.png" alt="MMLab@NTU"></a>
+          <a href="https://marie-sklodowska-curie-actions.ec.europa.eu/" target="_blank" rel="noopener"><img src="assets/img/logos/msca.png" alt="Marie Skłodowska-Curie Actions (MSCA)" class="tall"></a>
+          <a href="https://www.daad.de/en/" target="_blank" rel="noopener"><img src="assets/img/logos/daad.svg" alt="DAAD" class="short"></a>
+          <a href="https://www.nrf.gov.sg/" target="_blank" rel="noopener"><img src="assets/img/logos/nrf.jpg" alt="National Research Foundation, Singapore" class="tall"></a>
+        </div>
+
         <div class="stats">
           <div class="stat"><b>50+</b><span>peer-reviewed journal papers</span></div>
           <div class="stat"><b>2</b><span>scholarly books</span></div>
@@ -103,24 +114,16 @@
         <h3 class="sub-title">Research interests</h3>
         <div class="interests">
           <div class="interest">
-            <h4>Lifelong robot learning</h4>
-            <p>Continual learning and post-training for vision-language-action (VLA) policies, so that a deployed robot gains new skills and recovers from failures without forgetting what it already does well.</p>
+            <h4>Lifelong learning for embodied AI</h4>
+            <p>Continual learning and post-training for vision-language-action (VLA) policies, including LLM agents that edit policy weights directly, so a deployed robot gains skills and recovers from failures without forgetting.</p>
           </div>
           <div class="interest">
             <h4>World models for embodied agents</h4>
-            <p>4D world-action models and learned simulators that let robots predict, plan and generalise in manipulation, and that transfer across embodiments.</p>
+            <p>4D world-action models and learned simulators that let embodied agents predict, plan and generalise in manipulation and driving, and transfer across embodiments.</p>
           </div>
           <div class="interest">
-            <h4>Self-evolving robots with LLM agents</h4>
-            <p>LLM and coding agents that read, edit and repair robot policies directly in weight space, as a training-free route to improving a policy after deployment.</p>
-          </div>
-          <div class="interest">
-            <h4>Collective embodied intelligence</h4>
-            <p>Decentralised and federated continual learning, so that fleets of robots share knowledge across agents, tasks and environments.</p>
-          </div>
-          <div class="interest wide">
-            <h4>Safe interactive autonomy on the road</h4>
-            <p>Interaction-aware behaviour modelling, risk assessment and motion planning for automated vehicles, and data-driven prediction for smart mobility. This is where my robotics research started and where I validate it on real systems.</p>
+            <h4>Collective and interactive embodied intelligence</h4>
+            <p>Decentralised continual learning that lets fleets of robots and vehicles share knowledge, with interaction-aware prediction and planning validated on automated vehicles.</p>
           </div>
         </div>
       </div>
@@ -244,12 +247,12 @@
     <section id="publications" class="section-soft">
       <div class="container">
         <div class="section-title">
-          <h2>Publications</h2>
+          <h2>Selected Publications</h2>
           <p>Papers and books on which I am the first or co-first author. The full list, including corresponding-author and collaborative papers, is on <a href="https://scholar.google.com/citations?user=nCHChhsAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
         </div>
 
         <div class="pub-filters" id="pub-filters" role="group" aria-label="Filter publications by research area"></div>
-        <p class="pub-legend"><sup class="star">#</sup> equal contribution</p>
+        <p class="pub-legend"><sup class="star">#</sup> equal contribution, marked only where I am the second-listed co-first author</p>
 
         <!-- The list is rendered from assets/js/publications.js -->
         <div id="pub-list" aria-live="polite"></div>
@@ -275,19 +278,14 @@
 
         <ul class="timeline">
           <li>
-            <div class="row"><h4>Nanyang Technological University, Singapore</h4><span class="when">Mar 2026 – present</span></div>
-            <p>NTU AI-for-X Postdoctoral Fellow and Principal Investigator of an SGD 250,000 project</p>
+            <div class="row"><h4>Nanyang Technological University, Singapore</h4><span class="when">Sep 2025 – present</span></div>
+            <p>NTU AI-for-X Postdoctoral Fellow and Principal Investigator of an SGD 250,000 project, AutoMan Lab</p>
             <p class="muted">Project CLEAR: Continual Learning for Embodied Agents via Spatio-temporal Knowledge Sharing · with Prof. Chen Lv and Prof. Ziwei Liu</p>
           </li>
           <li>
             <div class="row"><h4>École polytechnique fédérale de Lausanne (EPFL), Switzerland</h4><span class="when">Awarded 2026</span></div>
             <p>Marie Skłodowska-Curie Postdoctoral Fellow</p>
             <p class="muted">MINTS Lab · host: Prof. Andrea Cavallaro</p>
-          </li>
-          <li>
-            <div class="row"><h4>Nanyang Technological University, Singapore</h4><span class="when">Sep 2025 – Mar 2026</span></div>
-            <p>Research Fellow, AutoMan Lab</p>
-            <p class="muted">Collective AI · with Prof. Chen Lv</p>
           </li>
           <li>
             <div class="row"><h4>Technische Universität Dresden, Germany</h4><span class="when">Jun 2022 – Jun 2024</span></div>
@@ -449,6 +447,11 @@
   </main>
 
   <footer id="footer">
+    <!-- Visitor globe: paste the ClustrMaps token into data-token to switch it on (see README). -->
+    <div class="visitors" id="visitors" data-token="" hidden>
+      <p>Visitors around the world</p>
+      <div class="globe" id="visitor-globe"></div>
+    </div>
     <div class="container">&copy; 2026 Zirui Li · Last updated December 2026</div>
   </footer>
 

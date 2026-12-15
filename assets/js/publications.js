@@ -21,6 +21,19 @@
 
   // Homepages of co-authors. Names without an entry are shown as plain text.
   var PEOPLE = {
+    "Yangang Ren": "https://scholar.google.com/citations?user=Emu_cngAAAAJ&hl=en",
+    "Zhi Hou": "https://scholar.google.com/citations?user=vpjnH7AAAAAJ&hl=en",
+    "Runjia Tan": "https://scholar.google.com/citations?user=MiIXepAAAAAJ&hl=en",
+    "Boyu Ma": "https://scholar.google.com/citations?user=G_A_uvwAAAAJ&hl=en",
+    "Zhehao Jin": "https://scholar.google.com/citations?user=C59LEscAAAAJ&hl=en",
+    "Guang Chen": "https://scholar.google.com/citations?user=yO82m38AAAAJ&hl=en",
+    "Haoran Xu": "https://scholar.google.com/citations?user=ThZrdycAAAAJ&hl=en",
+    "Zitong Shan": "https://scholar.google.com/citations?user=aD0rPuYAAAAJ&hl=en",
+    "Riender Happee": "https://scholar.google.com/citations?user=LzbvmSgAAAAJ&hl=en",
+    "Han Yu": "https://scholar.google.com/citations?user=eXgoTXMAAAAJ&hl=en",
+    "Bin Yang": "https://scholar.google.com/citations?user=qjBQhoUAAAAJ&hl=en",
+    "Zheyu Zhang": "https://scholar.google.com/citations?user=TRPgAMMAAAAJ&hl=en",
+    "Shanzhi Chen": "https://scholar.google.com/citations?user=6j02EGoAAAAJ&hl=en",
     "Andrea Cavallaro": "https://people.epfl.ch/andrea.cavallaro",
     "Boyang Wang": "https://me.bit.edu.cn/szdw/jsml/jlgcx/qjyjs/qjyjsqnjs/4fd41204533e4bf582b542a73d1ae5ef.htm",
     "Chao Lu": "https://me.bit.edu.cn/szdw/jsml/jlgcx/qjyjs/sssds2/786e1bb208684f64a584d48b10290062.htm",
@@ -444,8 +457,14 @@
     return legacyCopy(text);
   }
 
+  // Equal contribution is marked only where I am not the first-listed author.
+  function showCofirst(pub) {
+    return !!pub.cofirst && pub.authors.indexOf(ME) > 0;
+  }
+
   function renderAuthors(pub) {
     var box = el("div", "pub-authors");
+    var marked = showCofirst(pub);
     pub.authors.forEach(function (name, index) {
       if (index) box.appendChild(document.createTextNode(", "));
       var node;
@@ -460,7 +479,7 @@
         node = el("span", null, name);
       }
       box.appendChild(node);
-      if (pub.cofirst && index < pub.cofirst) {
+      if (marked && index < pub.cofirst) {
         var mark = el("sup", null, "#");
         mark.title = "Equal contribution";
         box.appendChild(mark);
@@ -483,7 +502,7 @@
     var areaLabel = AREAS.filter(function (a) { return a.id === pub.area; })[0].label;
     meta.appendChild(el("span", "tag area-" + pub.area, areaLabel));
     meta.appendChild(el("span", "tag", TYPE_LABEL[pub.type]));
-    if (pub.cofirst) meta.appendChild(el("span", "tag cofirst", "Co-first author"));
+    if (showCofirst(pub)) meta.appendChild(el("span", "tag cofirst", "Co-first author"));
     meta.appendChild(el("span", "spacer"));
 
     pub.links.forEach(function (link) {

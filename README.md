@@ -43,3 +43,10 @@ Then open <http://localhost:8765>.
   (the format is described at the top of that file). The BibTeX entry is generated.
 - **Link a co-author**: add their name and homepage to `PEOPLE` in the same file.
 - **Add news**: add an `<li>` at the top of the list in the News section of `index.html`.
+
+## Visitor globe
+
+The footer has a hidden slot for the ClustrMaps rotating globe. To switch it on,
+register `https://lzrbit.github.io` at clustrmaps.com, choose the Globe widget, and
+paste the token (the string after `globe.js?d=`) into the `data-token` attribute of
+`#visitors` in `index.html`.

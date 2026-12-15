@@ -10,9 +10,9 @@
     new Typed(".typed", {
       strings: typedEl.getAttribute("data-typed-items").split(","),
       loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
+      typeSpeed: 40,
+      backSpeed: 20,
+      backDelay: 1400
     });
   }
 
@@ -36,7 +36,7 @@
   });
 
   if (window.AOS) {
-    AOS.init({ duration: 1000, easing: "ease-in-out-back" });
+    AOS.init({ duration: 500, easing: "ease-in-out-back", once: true });
   }
 
   var body = document.body;
@@ -104,4 +104,13 @@
       videos.forEach(function (other) { if (other !== video) other.pause(); });
     });
   });
+  // Visitor globe (ClustrMaps): loaded only when a token is set on #visitors.
+  var visitors = document.getElementById("visitors");
+  if (visitors && visitors.getAttribute("data-token")) {
+    visitors.hidden = false;
+    var globe = document.createElement("script");
+    globe.id = "clstr_globe";
+    globe.src = "https://clustrmaps.com/globe.js?d=" + encodeURIComponent(visitors.getAttribute("data-token"));
+    document.getElementById("visitor-globe").appendChild(globe);
+  }
 })();
