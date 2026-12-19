@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEF · No Single Recipe: Agentic Configuration Selection for Post-Training Vision-Language-Action Policies</title>
+<meta name="description" content="CHEF: an LLM agent composes remedies for forgetting into training configurations, and model-based estimates with a fixed rule select one per task. Replay the recorded searches or run your own.">
+<link rel="canonical" href="https://lzrbit.github.io/chef/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lzrbit.github.io/chef/">
+<meta property="og:title" content="No Single Recipe: Agentic Configuration Selection for Post-Training Vision-Language-Action Policies">
+<meta property="og:description" content="An LLM agent proposes training configurations. Model-based estimates and a fixed rule select one per task.">
+<meta property="og:image" content="https://lzrbit.github.io/chef/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ch-heavy.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ch-book.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2.5h8l4.5 4.6v14.4H6zM13.6 2.8v4.8h4.6M9 12h6.5M9 16h6.5"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h7v8.2L7.6 19H4.4L7 13H4zm9 0h7v8.2L16.6 19h-3.2L16 13h-3z"/></symbol>
+</svg>
+
+<header class="rail">
+  <a class="brand" href="#hero"><img src="assets/img/emblem.png" alt="" width="25" height="30"><span>CHEF</span></a>
+  <nav aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#method">Method</a><a href="#search">Search</a><a href="#recipes">Recipes</a><a href="#results">Results</a><a href="#sequence">Sequence</a><a href="#cite">Cite</a>
+  </nav>
+  <a class="home" href="https://lzrbit.github.io/">lzrbit.github.io</a>
+</header>
+
+<main>
+<!-- ============================================================ hero -->
+<section class="hero" id="hero">
+  <video class="wall" autoplay muted loop playsinline poster="assets/videos/wall.jpg" aria-hidden="true"><source src="assets/videos/wall.mp4" type="video/mp4"></video>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hang" id="hang" aria-label="The configuration CHEF selected most often for each task"></div>
+  <div class="hero-copy">
+    <h1>
+      <span class="sr">No Single Recipe: Agentic Configuration Selection for Post-Training Vision-Language-Action Policies</span>
+      <span class="big" aria-hidden="true"><span class="l"><b>No</b></span><span class="l"><b>single</b></span><span class="l"><b class="mix" id="mix"><i>R</i><i>E</i><i>C</i><i>I</i><i>P</i><i>E</i></b></span></span>
+      <span class="sub" aria-hidden="true">Agentic configuration selection for post-training vision-language-action policies</span>
+    </h1>
+    <p class="authors">Zirui Li<sup>1,*</sup>, Yujie Yan<sup>1,*</sup>, Haoran Xu<sup>1,*</sup>, Yangang Ren<sup>1</sup>, Ziwei Liu<sup>2</sup>, Chen Lv<sup>1,†</sup></p>
+    <p class="affil"><sup>1</sup> School of Mechanical and Aerospace Engineering and <sup>2</sup> S-Lab, Nanyang Technological University. <span class="nb"><sup>*</sup> Equal contribution.</span> <span class="nb"><sup>†</sup> Corresponding author.</span></p>
+    <p class="links">
+      <span class="btn soon"><svg><use href="#i-doc"/></svg>Paper <small>arXiv soon</small></span>
+      <a class="btn" href="https://github.com/lzrbit/chef"><svg><use href="#i-gh"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/lzrbit/chef"><img src="assets/img/hf.svg" alt="" width="21" height="19">Data</a>
+      <a class="btn" href="#cite"><svg><use href="#i-q"/></svg>BibTeX</a>
+    </p>
+  </div>
+</section>
+
+<section class="sum">
+  <p class="lead"><b>CHEF</b> fine-tunes a robot policy the way a chef works a menu. An <em class="ag">LLM agent</em> composes remedies for forgetting into a training configuration for each task. <em class="mb">Estimates from the model itself</em> and a <em class="ru">fixed rule</em> decide which one is served.</p>
+  <dl class="stats">
+    <div><dt>new-task success</dt><dd class="c"><span data-n="34" data-s="1">+34</span><small>pp</small></dd><dd class="note">naive fine-tuning: +15</dd></div>
+    <div><dt>old-task success</dt><dd class="c"><span data-n="-13" data-s="1">−13</span><small>pp</small></dd><dd class="note">naive fine-tuning: −61</dd></div>
+    <div><dt>old-task rollouts in a search</dt><dd><span>0</span></dd><dd class="note">forgetting is read from the policy's own loss</dd></div>
+    <div><dt>GPU time of a search</dt><dd><span>≈ ⅓</span></dd><dd class="note">of random search with as many proposals</dd></div>
+  </dl>
+</section>
+
+<!-- ============================================================ problem -->
+<section class="sec" id="problem">
+  <div class="head">
+    <p class="tag">The problem</p>
+    <h2>Learn one task,<br>lose the&nbsp;others</h2>
+    <p class="txt">When the objects in a familiar scene swap places, π<sub>0.5</sub> often fails. Naive fine-tuning raises success on three such tasks by 15 points on average and lowers success on the old tasks by 61. Known remedies limit the loss, but the ones that forget least barely learn, and the best balance differs by task.</p>
+  </div>
+  <div class="cmp" id="cmp"></div>
+  <p class="cap">The Goal task and one of its retained tasks. All four policies start from the same layout. A clip stops when the task succeeds or after 300 steps. <button class="txtbtn" id="cmp-re">Replay</button></p>
+</section>
+
+<!-- ============================================================ method -->
+<section class="sec" id="method">
+  <div class="head">
+    <p class="tag">The method</p>
+    <h2 class="lg2">The agent proposes.<br>A fixed rule&nbsp;selects.</h2>
+    <p class="txt">Model-based remedies change how a policy trains. Agentic methods adapt the process to each task. CHEF joins them: the agent decides where to look, and the estimates and the rule decide what to keep.</p>
+  </div>
+  <div class="flow" id="flow">
+    <div class="box ag st" data-st="0">
+      <p class="lab">Agentic <i>propose</i></p>
+      <div class="who"><img src="assets/img/emblem.png" alt="" width="60" height="72"><p><b>LLM agent</b>reads the ledger, writes three configurations per round</p></div>
+      <div class="slip"><p class="cfg">self-replay + RETAIN <span class="g">α</span> 0.6</p><p class="say" id="say">“Raise α further: does it recover learning while ΔL stays below RETAIN’s?”</p></div>
+      <ul class="chips"><li>data</li><li class="p">KL <span class="g">λ</span></li><li class="p">ConSFT <span class="g">τ</span>₀</li><li class="p">RETAIN <span class="g">α</span></li><li class="t">rate <span class="g">η</span></li><li class="t">steps <span class="g">m</span></li></ul>
+    </div>
+    <div class="wire" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M0 12H50"/><path class="hd" d="M44 5l9 7-9 7"/></svg><span>candidates</span></div>
+    <div class="box mb">
+      <p class="lab">Model-based <i>train once, estimate, select</i></p>
+      <div class="sts">
+        <div class="st" data-st="1"><h3>Train once</h3><div class="viz" id="v-train"></div><p class="eq"><span class="g">θ<sub>c</sub></span> = <span class="g">θ</span>₀ + <span class="g">α Δθ</span></p></div>
+        <div class="st" data-st="2"><h3>Learning <span class="g">Ĝ</span></h3><div class="viz" id="v-dots"></div><p class="num"><b id="n-g">+52</b> pp on 60 layouts</p></div>
+        <div class="st" data-st="2"><h3>Forgetting <span class="g">ΔL</span></h3><div class="viz" id="v-loss"></div><p class="num"><b>0.044</b> no rollouts</p></div>
+        <div class="st ru" data-st="3"><h3>Fixed rule</h3><div class="viz" id="v-rule"></div><p class="eq"><span class="g">c</span><span class="sr-star">⋆</span> = argmin <span class="g">ΔL</span><br>s.t. <span class="g">Ĝ</span> ≥ <span class="g">Ĝ</span>(<span class="g">f</span><span class="sr-star">⋆</span>)</p></div>
+      </div>
+    </div>
+    <div class="back" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M940 0V26H60V4"/></svg><i></i><span>ledger: <span class="g">Ĝ</span> and <span class="g">ΔL</span> of every candidate, two rounds</span></div>
+    <div class="chip" id="chip" aria-hidden="true">α 0.6</div>
+  </div>
+  <ol class="steps" id="steps">
+    <li><button><b>Propose</b><span>The agent reads the ledger, the rule, and the cost of each kind of proposal. It composes replay, anchoring, loss weighting, weight interpolation, learning rate, and training length.</span></button></li>
+    <li><button><b>Train once</b><span>A new configuration trains one LoRA adapter. A new α only rescales an adapter that exists, so it needs no training.</span></button></li>
+    <li><button><b>Estimate</b><span>Learning is the success change on 60 development layouts. Forgetting is the change in flow-matching loss on stored demonstrations of old tasks.</span></button></li>
+    <li><button><b>Select</b><span>Among candidates that learn at least as well as the best fixed remedy, the rule keeps the one with the smallest ΔL. It is retrained with two new seeds and tested on sealed layouts.</span></button></li>
+  </ol>
+</section>
+
+<!-- ============================================================ search -->
+<section class="pass" id="search">
+  <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec">
+    <div class="head">
+      <p class="tag">The search</p>
+      <h2>Replay a search.<br>Or run your&nbsp;own.</h2>
+      <p class="txt">Each ticket is a recorded proposal with the agent's own rationale, translated from Chinese. Choose a task and a search, or take the agent's place: six orders under the same rule, answered from measured configurations.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="c-task" role="group" aria-label="Task"></div>
+      <div class="seg" id="c-mode" role="group" aria-label="Who proposes"></div>
+      <div class="seg" id="c-run" role="group" aria-label="Search"></div>
+      <div class="play"><button id="b-play" class="pbtn">Pause</button><button id="b-step" class="pbtn">Step</button><button id="b-end" class="pbtn">Result</button></div>
+    </div>
+    <div class="bar" aria-hidden="true"><span>Round 1</span><span>Round 2</span></div>
+    <div class="tix" id="tix"></div>
+    <div class="stove" id="stove" hidden></div>
+    <div class="board">
+      <figure class="plot"><svg id="plot" viewBox="0 0 800 470" role="img" aria-label="Ledger plot: learning estimate against loss change for every candidate"></svg><figcaption class="lg" id="plot-lg"></figcaption></figure>
+      <aside class="read" id="read" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ recipes -->
+<section class="sec" id="recipes">
+  <div class="head">
+    <p class="tag">The recipes</p>
+    <h2>Three tasks,<br>three recipes</h2>
+    <p class="txt">The configuration CHEF selected most often for each task. Arcs show how far a knob is turned from naive fine-tuning. No single remedy appears in all three.</p>
+  </div>
+  <div class="menu" id="menu"></div>
+  <p class="lg" id="menu-lg"></p>
+</section>
+
+<!-- ============================================================ results -->
+<section class="sec" id="results">
+  <div class="head">
+    <p class="tag">The results</p>
+    <h2>More learned,<br>less forgotten</h2>
+    <p class="txt">Means over the three tasks, relative to π<sub>0.5</sub>. In preregistered tests, CHEF learns more and forgets less than naive fine-tuning. Against the best fixed remedy and random search, its learning is non-inferior and its retention is higher.</p>
+  </div>
+  <div class="two">
+    <figure class="fig"><svg id="trade" viewBox="0 0 640 520" role="img" aria-label="Learning against retention for every method"></svg><figcaption>Learning and retention (pp). Large markers are means over three searches, small ones are single searches.</figcaption></figure>
+    <figure class="fig"><svg id="ci" viewBox="0 0 560 503" role="img" aria-label="Differences between CHEF and three comparators with confidence intervals"></svg><figcaption>CHEF minus each comparator (pp) with 95% CIs. Preregistered margin for learning against the best fixed remedy and random search: −10 pp.</figcaption></figure>
+  </div>
+  <div class="probe">
+    <div><h3>Do the cheap estimates hold up?</h3><p class="txt">For the 25 configurations that were both probed and fully evaluated, the development estimate ranks final learning and the loss change ranks final retention. This check was made after the fact.</p></div>
+    <figure class="fig"><svg id="pr-g" viewBox="0 0 360 320" role="img" aria-label="Learning estimate against final learning"></svg></figure>
+    <figure class="fig"><svg id="pr-l" viewBox="0 0 360 320" role="img" aria-label="Loss change against final retention"></svg></figure>
+  </div>
+</section>
+
+<!-- ============================================================ sequence -->
+<section class="sec" id="sequence">
+  <div class="head">
+    <p class="tag">In sequence</p>
+    <h2>One task<br>after another</h2>
+    <p class="txt">Naive fine-tuning largely overwrites the task it learned before. With CHEF's configuration for each task, learning over the three tasks ends 35 points higher and old-task success 47 points higher, pooled over two orders.</p>
+  </div>
+  <div class="seg" id="c-ord" role="group" aria-label="Task order"></div>
+  <div class="two">
+    <figure class="fig"><svg id="sq-none" viewBox="0 0 600 400" role="img" aria-label="Success change after each stage with naive fine-tuning"></svg></figure>
+    <figure class="fig"><svg id="sq-full" viewBox="0 0 600 400" role="img" aria-label="Success change after each stage with CHEF configurations"></svg></figure>
+  </div>
+  <div class="one">
+    <div>
+      <h3>And one recipe for every task?</h3>
+      <p class="txt">We distilled CHEF's nine selections into a single recipe and gave it three new tasks. It kept the old tasks (−4) and barely learned the new ones (+1). Before its RETAIN scaling the same adapter reached +43 and −29. The remedies transferred. Their strength has to be chosen per task.</p>
+    </div>
+    <figure class="fig"><svg id="s1" viewBox="0 0 560 380" role="img" aria-label="Distilled recipe against fixed remedies on three new tasks"></svg><figcaption>Three new tasks (pp, 95% CIs). Hollow: the same recipe before scaling, exploratory.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ cite -->
+<section class="sec cite" id="cite">
+  <div class="bill">
+    <p class="bh"><b>CHEF</b><span>Choosing configurations from Held-out learning and Estimated Forgetting</span></p>
+<pre id="bib">@misc{li2026chef,
+  title  = {No Single Recipe: Agentic Configuration
+            Selection for Post-Training
+            Vision-Language-Action Policies},
+  author = {Li, Zirui and Yan, Yujie and Xu, Haoran
+            and Ren, Yangang and Liu, Ziwei
+            and Lv, Chen},
+  year   = {2026},
+  url    = {https://lzrbit.github.io/chef/}
+}</pre>
+    <button id="b-bib" class="pbtn ink">Copy BibTeX</button>
+  </div>
+  <div class="end">
+    <h2>Take the<br>recipe home</h2>
+    <p class="links">
+      <span class="btn soon"><svg><use href="#i-doc"/></svg>Paper <small>arXiv soon</small></span>
+      <a class="btn" href="https://github.com/lzrbit/chef"><svg><use href="#i-gh"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/lzrbit/chef"><img src="assets/img/hf.svg" alt="" width="21" height="19">Data</a>
+    </p>
+    <p class="fine">All experiments use π<sub>0.5</sub> fine-tuned on LIBERO, in simulation. Every number and ticket on this page comes from the study's records. Fonts: Cooper Hewitt, Monaspace, STIX Two, Alfa Slab One, Chivo (SIL OFL).</p>
+    <p class="foot"><img src="assets/img/ntu.png" alt="Nanyang Technological University, Singapore" width="200" height="72"><a href="https://lzrbit.github.io/">Zirui Li's homepage</a></p>
+  </div>
+</section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/clips.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

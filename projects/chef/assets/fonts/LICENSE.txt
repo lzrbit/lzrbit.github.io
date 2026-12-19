@@ -1,0 +1,13 @@
+Subsets of open fonts, each under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+ch-heavy.woff2: subset of CooperHewitt-Heavy. Copyright (c) 2014, Cooper Hewitt Smithsonian Design Museum (cooperhewitt.org)
+ch-book.woff2: subset of CooperHewitt-Book. Copyright (c) 2014, Cooper Hewitt Smithsonian Design Museum (cooperhewitt.org)
+ch-semi.woff2: subset of CooperHewitt-Semibold. Copyright (c) 2014, Cooper Hewitt Smithsonian Design Museum (cooperhewitt.org)
+xenon.woff2: subset of Monaspace Xenon Regular. None
+xenon-bold.woff2: subset of Monaspace Xenon Bold. None
+greek-it.woff2: subset of STIX Two Text Italic. Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
+mix-slab.woff2: subset of Alpha Slab One Regular. Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+mix-stix.woff2: subset of STIX Two Text Bold Italic. Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
+mix-chivo.woff2: subset of Chivo Black. Copyright 2019 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo)
+mix-xenon.woff2: subset of Monaspace Xenon ExtraBold. None
+mix-krypton.woff2: subset of Monaspace Krypton ExtraBold. None

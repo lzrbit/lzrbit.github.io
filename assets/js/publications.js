@@ -99,6 +99,14 @@
   var PUBS = [
     /* ------------------------------- 2026 ------------------------------- */
     {
+      key: "li2026chef", area: "robotics", type: "preprint", year: 2026, cofirst: 3,
+      title: "No Single Recipe: Agentic Configuration Selection for Post-Training Vision-Language-Action Policies",
+      authors: ["Zirui Li", "Yujie Yan", "Haoran Xu", "Yangang Ren", "Ziwei Liu", "Chen Lv"],
+      venue: "arXiv version coming soon, 2026",
+      links: [["Code", "https://github.com/lzrbit/chef"], ["Data", "https://huggingface.co/datasets/lzrbit/chef"], ["Project", "chef/"]],
+      bib: { type: "misc", fields: { note: "Preprint", url: "https://lzrbit.github.io/chef/" } }
+    },
+    {
       key: "li2026alter", area: "robotics", type: "preprint", year: 2026,
       title: "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
       authors: ["Zirui Li", "Zhiqi Mao", "Dongming Wu", "Qihang Huang", "Yangang Ren", "Boyu Ma", "Ziwei Liu", "Chen Lv"],
